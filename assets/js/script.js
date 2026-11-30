@@ -42,6 +42,80 @@ function iniciarTema() {
   });
 }
 
+/* ---------- Painel de acessibilidade ----------
+   Tamanho do texto + quatro opções liga/desliga.
+   Cada opção vira um atributo no <html> (ex.: data-contraste="sim"),
+   e o CSS faz o resto. */
+const TAMANHOS = [90, 100, 115, 130, 150];
+
+function ler(chave) {
+  try {
+    return localStorage.getItem(chave);
+  } catch (e) {
+    return null;
+  }
+}
+
+function aplicarFonte(tamanho) {
+  document.documentElement.style.setProperty("--tamanho-base", tamanho + "%");
+  const rotulo = document.getElementById("tamanho-atual");
+  if (rotulo) rotulo.textContent = tamanho + "%";
+  salvar("wave-fonte", tamanho);
+}
+
+function aplicarOpcao(opcao, ligada) {
+  document.documentElement.dataset[opcao] = ligada ? "sim" : "nao";
+  const chave = document.querySelector(`[data-opcao="${opcao}"]`);
+  if (chave) chave.checked = ligada;
+  salvar("wave-" + opcao, ligada ? "sim" : "nao");
+}
+
+function iniciarAcessibilidade() {
+  // Fonte
+  let tamanho = parseInt(ler("wave-fonte"), 10) || 100;
+  aplicarFonte(tamanho);
+
+  document.querySelectorAll("[data-fonte]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const passo = parseInt(botao.dataset.fonte, 10);
+      if (passo === 0) {
+        tamanho = 100;
+      } else {
+        const i = TAMANHOS.indexOf(tamanho) + passo;
+        tamanho = TAMANHOS[Math.min(Math.max(i, 0), TAMANHOS.length - 1)];
+      }
+      aplicarFonte(tamanho);
+    });
+  });
+
+  // Opções liga/desliga (reduzir animação já vem ligada se o sistema pedir)
+  const sistemaPedeMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-opcao]").forEach((chave) => {
+    const opcao = chave.dataset.opcao;
+    const salvo = ler("wave-" + opcao);
+    const padrao = opcao === "animacao" && sistemaPedeMenosMovimento;
+    aplicarOpcao(opcao, salvo ? salvo === "sim" : padrao);
+    chave.addEventListener("change", () => aplicarOpcao(opcao, chave.checked));
+  });
+
+  // Com animação reduzida, o carrossel não troca sozinho
+  const carrossel = document.getElementById("carrossel");
+  if (carrossel && document.documentElement.dataset.animacao === "sim") {
+    bootstrap.Carousel.getOrCreateInstance(carrossel).pause();
+  }
+
+  // Restaurar tudo
+  const restaurar = document.getElementById("restaurar-acessibilidade");
+  if (restaurar) {
+    restaurar.addEventListener("click", () => {
+      tamanho = 100;
+      aplicarFonte(100);
+      document.querySelectorAll("[data-opcao]").forEach((chave) => aplicarOpcao(chave.dataset.opcao, false));
+      aplicarTema("claro");
+    });
+  }
+}
+
 /* ---------- Abas de pesquisa ----------
    Ao digitar, esconde os itens que não têm o termo
    e atualiza o contador de cada aba. */
@@ -204,6 +278,7 @@ function iniciarVoltarTopo() {
    Chama todas as funções quando a página termina de carregar. */
 document.addEventListener("DOMContentLoaded", () => {
   iniciarTema();
+  iniciarAcessibilidade();
   iniciarBusca();
   iniciarCarrossel();
   iniciarContatos();

@@ -453,3 +453,97 @@ section[id] {
   color: var(--cor-link);
   border-color: var(--cor-link);
 }
+
+/* ---------- 15. Painel de acessibilidade ---------- */
+.offcanvas {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+.offcanvas legend {
+  font-weight: 600;
+}
+
+/* Destacar links: sublinhado grosso e fundo */
+[data-links="sim"] a:not(.btn) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+/* Mais espaço entre linhas, letras e palavras (WCAG 1.4.12) */
+[data-espaco="sim"] body {
+  line-height: 1.9;
+  letter-spacing: .04em;
+  word-spacing: .12em;
+}
+
+/* Reduzir animações: pela opção ou pela configuração do sistema */
+[data-animacao="sim"] *,
+[data-animacao="sim"] *::before,
+[data-animacao="sim"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-servico,
+  .voltar-topo {
+    transition: none;
+  }
+}
+
+/* Alto contraste: preto, branco e amarelo (acima de 14:1) */
+[data-contraste="sim"] {
+  --cor-fundo: #000000;
+  --cor-fundo-alt: #000000;
+  --cor-texto: #FFFFFF;
+  --cor-texto-suave: #FFFFFF;
+  --cor-link: #FFD400;
+  --cor-card: #000000;
+  --cor-borda: #FFFFFF;
+}
+[data-contraste="sim"] .secao-escura,
+[data-contraste="sim"] .rodape,
+[data-contraste="sim"] .hero {
+  background: #000000;
+  --cor-link: #FFD400;
+  --cor-texto-suave: #FFFFFF;
+}
+[data-contraste="sim"] .secao-escura .card {
+  --cor-link: #FFD400;
+  --cor-texto-suave: #FFFFFF;
+}
+[data-contraste="sim"] .rodape a,
+[data-contraste="sim"] .lista-contato i {
+  color: #FFD400;
+}
+[data-contraste="sim"] .form-control,
+[data-contraste="sim"] .form-select,
+[data-contraste="sim"] .accordion-item,
+[data-contraste="sim"] .accordion-button,
+[data-contraste="sim"] .input-group-text {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+[data-contraste="sim"] .btn-coral {
+  background: #FFD400;
+  color: #000000;
+}
+[data-contraste="sim"] .btn-outline-wave:hover {
+  color: #000000;
+}
+[data-contraste="sim"] .numero-passo,
+[data-contraste="sim"] .contador,
+[data-contraste="sim"] .selo {
+  background: #FFD400;
+  color: #000000;
+}
+[data-contraste="sim"] img[src*="slide"],
+[data-contraste="sim"] img[src*="hero"] {
+  filter: grayscale(1) contrast(1.2);
+}

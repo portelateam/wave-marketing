@@ -45,6 +45,12 @@
                 <i class="bi bi-moon-stars" aria-hidden="true"></i>
               </button>
             </li>
+            <li class="nav-item">
+              <button class="btn btn-icone" type="button" data-bs-toggle="offcanvas" data-bs-target="#painel-acessibilidade"
+                      aria-controls="painel-acessibilidade" aria-label="Abrir opções de acessibilidade">
+                <i class="bi bi-universal-access" aria-hidden="true"></i>
+              </button>
+            </li>
           </ul>
         </div>
       </div>
@@ -575,6 +581,58 @@
       <p class="small mb-0">© <span id="ano"></span> WAVE Marketing · Projeto acadêmico de Desenvolvimento de Interfaces (UniCEUB) por Caio Portela Marques.</p>
     </div>
   </footer>
+
+  <!-- ===================== PAINEL DE ACESSIBILIDADE ===================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="painel-acessibilidade" aria-labelledby="titulo-acessibilidade">
+    <div class="offcanvas-header">
+      <h2 class="h5 offcanvas-title" id="titulo-acessibilidade">
+        <i class="bi bi-universal-access" aria-hidden="true"></i> Acessibilidade
+      </h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar painel"></button>
+    </div>
+    <div class="offcanvas-body">
+      <fieldset class="mb-4">
+        <legend class="h6">Tema</legend>
+        <button type="button" class="btn btn-outline-wave w-100" data-alternar-tema aria-label="Ativar modo escuro">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i> Alternar claro / escuro
+        </button>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">Tamanho do texto</legend>
+        <div class="btn-group w-100" role="group" aria-label="Tamanho do texto">
+          <button type="button" class="btn btn-outline-wave" data-fonte="-1" aria-label="Diminuir texto">A−</button>
+          <button type="button" class="btn btn-outline-wave" data-fonte="0" aria-label="Texto no tamanho padrão">A</button>
+          <button type="button" class="btn btn-outline-wave" data-fonte="1" aria-label="Aumentar texto">A+</button>
+        </div>
+        <p class="small texto-suave mt-2 mb-0" aria-live="polite">Tamanho atual: <span id="tamanho-atual">100%</span></p>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">Ajustes de leitura</legend>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-contraste" data-opcao="contraste">
+          <label class="form-check-label" for="op-contraste">Alto contraste</label>
+        </div>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-links" data-opcao="links">
+          <label class="form-check-label" for="op-links">Destacar links</label>
+        </div>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-espaco" data-opcao="espaco">
+          <label class="form-check-label" for="op-espaco">Aumentar espaçamento</label>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-animacao" data-opcao="animacao">
+          <label class="form-check-label" for="op-animacao">Reduzir animações</label>
+        </div>
+      </fieldset>
+
+      <button type="button" id="restaurar-acessibilidade" class="btn btn-link px-0">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Restaurar padrão
+      </button>
+    </div>
+  </div>
 
   <!-- Botão voltar ao topo -->
   <a href="#inicio" id="voltar-topo" class="btn btn-coral voltar-topo" aria-label="Voltar ao topo">
