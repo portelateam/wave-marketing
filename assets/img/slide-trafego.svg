@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Ilustração de gráfico de resultados de anúncios">
+  <rect width="1200" height="500" fill="#0B1F3A"/>
+  <path d="M0 400 Q100 350 200 400 T400 400 T600 400 T800 400 T1000 400 T1200 400 V500 H0Z" fill="#4DA3FF" opacity=".25"/><path d="M0 440 Q100 395 200 440 T400 440 T600 440 T800 440 T1000 440 T1200 440 V500 H0Z" fill="#1F6FEB" opacity=".55"/>
+  <g transform="translate(760 90)">
+    <rect width="340" height="250" rx="20" fill="#132B4F" stroke="#4DA3FF" stroke-opacity=".4"/>
+    <rect x="40" y="170" width="40" height="50" rx="6" fill="#4DA3FF"/>
+    <rect x="100" y="140" width="40" height="80" rx="6" fill="#4DA3FF"/>
+    <rect x="160" y="100" width="40" height="120" rx="6" fill="#1F6FEB"/>
+    <rect x="220" y="60" width="40" height="160" rx="6" fill="#1F6FEB"/>
+    <path d="M50 150 L120 120 L180 85 L250 40" fill="none" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="250" cy="40" r="10" fill="#FF6B4A"/>
+  </g>
+</svg>

@@ -11,11 +11,65 @@
   <link rel="stylesheet" href="assets/vendor/icons/bootstrap-icons.min.css">
   <!-- Estilo próprio da WAVE -->
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
-  <main id="conteudo">
-    <!-- As seções do site entram aqui -->
+  <!-- Link para pular direto ao conteúdo (acessibilidade para teclado e leitor de tela) -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-wave" aria-label="Menu principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+          <img src="assets/img/logo-icone.svg" alt="" width="36" height="36">
+          <span>WAVE</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pesquisa">Pesquisar</a></li>
+            <li class="nav-item"><a class="nav-link" href="#trabalhos">Trabalhos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pacotes">Pacotes</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Área do cliente</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===================== HERO (primeira dobra) ===================== -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="rotulo">Agência de marketing · Sobradinho-DF</p>
+            <h1 class="display-5">Sua marca em movimento.</h1>
+            <p class="lead texto-suave">
+              A gente grava, edita e anuncia. Vídeo, drone e tráfego pago feitos pelo mesmo time,
+              para o seu negócio ser visto por quem está perto e pronto para comprar.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#contato" class="btn btn-coral btn-lg">Quero um diagnóstico grátis</a>
+              <a href="#servicos" class="btn btn-outline-wave btn-lg">Ver serviços</a>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img src="assets/img/hero.svg" class="img-fluid" width="520" height="460"
+                 alt="Ilustração de um celular mostrando um anúncio, com gráficos de resultado ao redor">
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
