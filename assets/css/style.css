@@ -562,3 +562,17 @@ section[id] {
 .rodape-simples {
   padding: 1.25rem 0;
 }
+
+/* ---------- 17. Ajustes após os testes ---------- */
+/* Botão-link do Bootstrap usava o azul padrão; agora segue a marca */
+.btn-link {
+  color: var(--cor-link);
+}
+/* Borda arredondada também nas imagens do carrossel */
+.carrossel-wave .carousel-item img {
+  border-radius: var(--raio);
+}
+/* Textos de ajuda dos formulários seguem o tema (falhava no alto contraste) */
+.form-text {
+  color: var(--cor-texto-suave);
+}
