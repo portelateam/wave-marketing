@@ -165,3 +165,53 @@ textarea:focus-visible {
 section[id] {
   scroll-margin-top: 80px;
 }
+
+/* ---------- 7. Seções e cartões ---------- */
+.secao {
+  padding: 5rem 0;
+}
+.secao-alt {
+  background: var(--cor-fundo-alt);
+}
+
+.card {
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.card-servico {
+  transition: transform .2s, box-shadow .2s;
+}
+.card-servico:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(11, 31, 58, .12);
+}
+
+.icone-servico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(31, 111, 235, .12);
+  color: var(--cor-link);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.numero-passo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--wave-profundo);
+  color: var(--wave-ceu);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
