@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Vista de cima de um condomínio com prédios, ruas e área verde, como numa imagem de drone">
+  <rect width="1200" height="600" fill="#0B1F3A"/>
+  <g transform="translate(600 40)">
+    <rect width="560" height="420" rx="16" fill="#132B4F"/>
+    <path d="M0 210 H560 M280 0 V420" stroke="#2A4470" stroke-width="26"/>
+    <rect x="30" y="30" width="100" height="70" rx="6" fill="#4DA3FF"/><rect x="150" y="30" width="100" height="70" rx="6" fill="#1F6FEB"/>
+    <rect x="30" y="120" width="220" height="60" rx="6" fill="#1F6FEB"/>
+    <rect x="310" y="30" width="220" height="150" rx="80" fill="#2F7A5B"/>
+    <rect x="30" y="240" width="220" height="150" rx="6" fill="#F4EFE6" opacity=".9"/>
+    <rect x="50" y="260" width="40" height="110" rx="4" fill="#4DA3FF"/><rect x="110" y="260" width="40" height="110" rx="4" fill="#4DA3FF"/><rect x="170" y="260" width="60" height="50" rx="4" fill="#4DA3FF"/>
+    <rect x="310" y="240" width="100" height="150" rx="6" fill="#4DA3FF"/><rect x="430" y="240" width="100" height="150" rx="6" fill="#1F6FEB"/>
+    <rect x="150" y="300" width="60" height="16" rx="3" fill="#FF6B4A"/>
+    <path d="M20 20 h40 M20 20 v40 M540 20 h-40 M540 20 v40 M20 400 h40 M20 400 v-40 M540 400 h-40 M540 400 v-40" stroke="#FFFFFF" stroke-width="3" opacity=".7"/>
+  </g>
+  <path d="M0 540 C 200 490, 400 490, 600 540 S 1000 590, 1200 540" fill="none" stroke="#1F6FEB" stroke-width="3"/>
+</svg>

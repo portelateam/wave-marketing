@@ -331,50 +331,39 @@
       </div>
     </section>
 
-    <!-- ===================== CARROSSEL DE TRABALHOS ===================== -->
-    <section id="trabalhos" class="secao secao-alt">
+    <!-- ===================== CARROSSEL: o que você recebe ===================== -->
+    <section id="trabalhos" class="secao">
       <div class="container">
-        <div class="text-center mb-5">
-          <p class="rotulo">04 · Trabalhos</p>
-          <h2>O que a gente entrega</h2>
-          <p class="texto-suave">Imagens ilustrativas. As fotos dos projetos reais entram aqui em breve.</p>
+        <div class="cabecalho-secao">
+          <h2>O que você recebe</h2>
+          <p class="texto-suave">As imagens mostram os formatos de entrega. Trabalhos de clientes entram aqui conforme eles autorizam a divulgação.</p>
         </div>
 
-        <div id="carrossel" class="carousel slide carrossel-wave" data-bs-ride="carousel" data-bs-interval="6000"
-             aria-roledescription="carrossel" aria-label="Exemplos de trabalhos da WAVE">
-          <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Tráfego pago"></button>
-            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="1" aria-label="Slide 2: Vídeo"></button>
-            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="2" aria-label="Slide 3: Drone"></button>
-          </div>
-
+        <div id="carrossel" class="carousel slide carrossel" data-bs-ride="carousel" data-bs-interval="7000"
+             aria-roledescription="carrossel" aria-label="Formatos que a WAVE entrega">
           <div class="carousel-inner">
             <div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="1 de 3">
-              <img src="assets/img/slide-trafego.svg" class="d-block w-100" width="1200" height="500"
-                   alt="Gráfico de barras crescendo com uma linha coral subindo, representando resultados de anúncios">
-              <div class="carousel-caption legenda-carrossel">
-                <h3 class="h4">Tráfego pago</h3>
-                <p>Campanhas no Meta e no Google com acompanhamento semanal.</p>
+              <img src="assets/img/formato-reels.svg" class="d-block w-100" width="1200" height="600" alt="Ilustração de três telas verticais de celular com vídeos curtos">
+              <div class="carousel-caption legenda-formato">
+                <h3>Reels e vídeos curtos</h3>
+                <p>Vídeos verticais de 15 a 60 segundos, com legenda, para o feed e para os anúncios.</p>
               </div>
             </div>
             <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 de 3">
-              <img src="assets/img/slide-video.svg" class="d-block w-100" width="1200" height="500"
-                   alt="Câmera de vídeo azul com luz de gravação acesa">
-              <div class="carousel-caption legenda-carrossel">
-                <h3 class="h4">Vídeos para anúncio</h3>
-                <p>Reels e criativos gravados e editados pelo nosso time.</p>
+              <img src="assets/img/formato-drone.svg" class="d-block w-100" width="1200" height="600" alt="Ilustração de um condomínio visto de cima, como numa imagem de drone">
+              <div class="carousel-caption legenda-formato">
+                <h3>Imagens aéreas</h3>
+                <p>Fotos e vídeos de drone do imóvel, da loja ou do evento, já tratados.</p>
               </div>
             </div>
             <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 de 3">
-              <img src="assets/img/slide-drone.svg" class="d-block w-100" width="1200" height="500"
-                   alt="Drone sobrevoando prédios da cidade">
-              <div class="carousel-caption legenda-carrossel">
-                <h3 class="h4">Imagens com drone</h3>
-                <p>Vista aérea de imóveis, lojas e eventos.</p>
+              <img src="assets/img/formato-relatorio.svg" class="d-block w-100" width="1200" height="600" alt="Ilustração de um relatório com gráfico de barras e três indicadores">
+              <div class="carousel-caption legenda-formato">
+                <h3>Relatório do mês</h3>
+                <p>Uma página com o investido, os contatos e o custo de cada contato.</p>
               </div>
             </div>
           </div>
-
           <button class="carousel-control-prev" type="button" data-bs-target="#carrossel" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Anterior</span>
@@ -385,9 +374,14 @@
           </button>
         </div>
 
-        <!-- Botão de pausar: conteúdo que se move sozinho precisa de pausa (WCAG 2.2.2) -->
-        <div class="text-center mt-3">
-          <button id="pausar-carrossel" class="btn btn-sm btn-outline-wave" type="button" aria-pressed="false">
+        <!-- Indicadores com nome (em vez de tracinhos) + pausa (WCAG 2.2.2) -->
+        <div class="carrossel-controles">
+          <div class="carousel-indicators indicadores" data-bs-target="#carrossel">
+            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="0" class="active" aria-current="true">Reels</button>
+            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="1">Drone</button>
+            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="2">Relatório</button>
+          </div>
+          <button id="pausar-carrossel" class="btn btn-sm btn-contorno" type="button" aria-pressed="false">
             <i class="bi bi-pause-fill" aria-hidden="true"></i> <span>Pausar</span>
           </button>
         </div>

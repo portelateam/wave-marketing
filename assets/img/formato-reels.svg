@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Três telas verticais de celular com vídeos curtos, no formato dos Reels">
+  <rect width="1200" height="600" fill="#0B1F3A"/>
+  <path d="M0 520 C 200 470, 400 470, 600 520 S 1000 570, 1200 520" fill="none" stroke="#1F6FEB" stroke-width="3"/>
+  <g transform="translate(560 70)">
+    <rect width="170" height="300" rx="18" fill="#132B4F"/><rect x="10" y="10" width="150" height="280" rx="12" fill="#1F6FEB"/>
+    <circle cx="85" cy="130" r="28" fill="#0B1F3A" opacity=".5"/><path d="M76 116 L76 144 L100 130Z" fill="#FFFFFF"/>
+    <rect x="22" y="236" width="90" height="8" rx="4" fill="#FFFFFF"/><rect x="22" y="252" width="60" height="6" rx="3" fill="#FFFFFF" opacity=".6"/>
+  </g>
+  <g transform="translate(760 40)">
+    <rect width="190" height="340" rx="20" fill="#132B4F"/><rect x="10" y="10" width="170" height="320" rx="14" fill="#4DA3FF"/>
+    <rect x="30" y="60" width="130" height="150" rx="10" fill="#0B1F3A" opacity=".25"/>
+    <rect x="24" y="268" width="110" height="9" rx="4.5" fill="#0B1F3A"/><rect x="24" y="285" width="70" height="7" rx="3.5" fill="#0B1F3A" opacity=".6"/>
+    <circle cx="160" cy="250" r="10" fill="#FF6B4A"/>
+  </g>
+  <g transform="translate(980 80)">
+    <rect width="160" height="285" rx="18" fill="#132B4F"/><rect x="10" y="10" width="140" height="265" rx="12" fill="#F4EFE6"/>
+    <rect x="22" y="40" width="116" height="116" rx="58" fill="#1F6FEB" opacity=".25"/>
+    <rect x="22" y="222" width="80" height="8" rx="4" fill="#0B1F3A"/><rect x="22" y="238" width="104" height="22" rx="8" fill="#FF6B4A"/>
+  </g>
+</svg>

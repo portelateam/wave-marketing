@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Relatório mensal com gráfico de barras e três indicadores: investido, contatos e custo por contato">
+  <rect width="1200" height="600" fill="#0B1F3A"/>
+  <g transform="translate(600 50)">
+    <rect width="540" height="400" rx="16" fill="#F4EFE6"/>
+    <rect x="30" y="28" width="180" height="14" rx="7" fill="#0B1F3A"/>
+    <g fill="#FFFFFF"><rect x="30" y="66" width="150" height="80" rx="10"/><rect x="195" y="66" width="150" height="80" rx="10"/><rect x="360" y="66" width="150" height="80" rx="10"/></g>
+    <rect x="46" y="84" width="70" height="8" rx="4" fill="#4A5A73"/><rect x="46" y="104" width="100" height="18" rx="5" fill="#0B1F3A"/>
+    <rect x="211" y="84" width="70" height="8" rx="4" fill="#4A5A73"/><rect x="211" y="104" width="80" height="18" rx="5" fill="#1858C4"/>
+    <rect x="376" y="84" width="70" height="8" rx="4" fill="#4A5A73"/><rect x="376" y="104" width="90" height="18" rx="5" fill="#0B1F3A"/>
+    <g fill="#1F6FEB"><rect x="50" y="300" width="40" height="70" rx="4"/><rect x="110" y="270" width="40" height="100" rx="4"/><rect x="170" y="285" width="40" height="85" rx="4"/><rect x="230" y="240" width="40" height="130" rx="4"/><rect x="290" y="220" width="40" height="150" rx="4"/><rect x="350" y="200" width="40" height="170" rx="4"/></g>
+    <rect x="410" y="180" width="40" height="190" rx="4" fill="#FF6B4A"/>
+    <path d="M30 372 H510" stroke="#0B1F3A" stroke-width="2"/>
+  </g>
+  <path d="M0 540 C 200 490, 400 490, 600 540 S 1000 590, 1200 540" fill="none" stroke="#1F6FEB" stroke-width="3"/>
+</svg>

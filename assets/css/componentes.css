@@ -337,3 +337,71 @@
   border-radius: var(--raio-controle);
   background: var(--cor-fundo-alt);
 }
+
+/* ---------- Carrossel: o que você recebe ---------- */
+.carrossel {
+  border-radius: var(--raio-bloco);
+  overflow: hidden;
+  background: var(--wave-profundo);
+}
+/* Legenda na metade esquerda, que é sempre azul profundo nas imagens */
+.legenda-formato {
+  left: 6%;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-60%);
+  max-width: 40%;
+  text-align: left;
+  padding: 0;
+  color: #C9D3E2;
+}
+.legenda-formato h3 {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+  font-weight: 700;
+}
+.carrossel-controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
+}
+/* Os indicadores do Bootstrap viram botões com texto */
+.indicadores {
+  position: static;
+  margin: 0;
+  gap: var(--espaco-1);
+  justify-content: flex-start;
+}
+.indicadores [data-bs-slide-to] {
+  width: auto;
+  height: auto;
+  text-indent: 0;
+  margin: 0;
+  padding: .35rem .9rem;
+  border: 1px solid var(--cor-campo);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  opacity: 1;
+}
+.indicadores .active {
+  background: var(--wave-profundo);
+  border-color: var(--wave-profundo);
+  color: #FFFFFF;
+}
+@media (max-width: 767px) {
+  .legenda-formato {
+    position: static;
+    transform: none;
+    max-width: 100%;
+    padding: var(--espaco-3);
+  }
+  .carrossel .carousel-control-prev,
+  .carrossel .carousel-control-next { top: 0; height: 50%; }
+}
