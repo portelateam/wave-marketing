@@ -6,6 +6,13 @@ Site da WAVE Marketing, agência de marketing de Sobradinho-DF que eu (Caio) ten
 - **Site no ar:** https://portelateam.github.io/wave-marketing/
 - **Repositório:** https://github.com/portelateam/wave-marketing
 
+## Prints
+
+| Modo claro | Modo escuro |
+|---|---|
+| ![Hero no modo claro](docs/prints/01-hero.png) | ![Hero no modo escuro](docs/prints/14-hero-escuro.png) |
+| ![Painel de acessibilidade](docs/prints/12-painel-acessibilidade.png) | ![Página de login](docs/prints/19-login.png) |
+
 ## O que tem no site
 
 | Requisito do trabalho | Onde está |
