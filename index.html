@@ -92,74 +92,66 @@
       </svg>
     </section>
 
-    <!-- ===================== SERVIÇOS (cartões) ===================== -->
+    <!-- ===================== SERVIÇOS ===================== -->
     <section id="servicos" class="secao">
       <div class="container">
-        <div class="text-center mb-5">
-          <p class="rotulo">01 · Serviços</p>
-          <h2>O que a WAVE faz pelo seu negócio</h2>
-          <p class="texto-suave mx-auto" style="max-width: 640px;">
+        <div class="cabecalho-secao">
+          <h2>O que a WAVE faz</h2>
+          <p class="texto-suave">
             Em vez de contratar um videomaker, um social media e um gestor de tráfego separados,
-            você fala com um time só.
+            você fala com um time só, que grava o vídeo pensando no anúncio que ele vai virar.
           </p>
         </div>
 
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <article class="card card-servico h-100">
-              <div class="card-body">
-                <span class="icone-servico" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
-                <h3 class="h5 card-title">Tráfego pago</h3>
-                <p class="card-text">Anúncios no Instagram, Facebook e Google para quem está perto do seu negócio e procura o que você vende.</p>
+        <!-- Três serviços principais em blocos de tamanhos diferentes -->
+        <div class="servicos-grade">
+          <article class="card servico servico-destaque">
+            <div class="card-body">
+              <i class="bi bi-graph-up-arrow servico-icone" aria-hidden="true"></i>
+              <h3>Tráfego pago</h3>
+              <p>
+                Anúncios no Instagram, no Facebook e no Google mostrados para quem está perto do seu
+                negócio e procura o que você vende. A gente acompanha toda semana e ajusta o que não está
+                trazendo contato.
+              </p>
+              <div class="relatorio-mini">
+                <p class="relatorio-titulo">No relatório do mês você vê:</p>
+                <dl>
+                  <div><dt>Investido nos anúncios</dt><dd>quanto foi gasto em cada plataforma</dd></div>
+                  <div><dt>Contatos</dt><dd>quantas pessoas chamaram no WhatsApp ou ligaram</dd></div>
+                  <div><dt>Custo por contato</dt><dd>quanto custou, em média, cada conversa</dd></div>
+                </dl>
               </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="card card-servico h-100">
-              <div class="card-body">
-                <span class="icone-servico" aria-hidden="true"><i class="bi bi-camera-reels"></i></span>
-                <h3 class="h5 card-title">Produção de vídeo</h3>
-                <p class="card-text">Roteiro, gravação e edição de Reels e vídeos para anúncio, pensados para prender a atenção nos primeiros segundos.</p>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="card card-servico h-100">
-              <div class="card-body">
-                <span class="icone-servico" aria-hidden="true"><i class="bi bi-airplane"></i></span>
-                <h3 class="h5 card-title">Captação com drone</h3>
-                <p class="card-text">Imagens aéreas com drone próprio. Funciona muito bem para imóveis, concessionárias e fachadas.</p>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="card card-servico h-100">
-              <div class="card-body">
-                <span class="icone-servico" aria-hidden="true"><i class="bi bi-phone"></i></span>
-                <h3 class="h5 card-title">Social media</h3>
-                <p class="card-text">Planejamento de conteúdo, artes e legendas para o perfil da sua empresa ter constância.</p>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="card card-servico h-100">
-              <div class="card-body">
-                <span class="icone-servico" aria-hidden="true"><i class="bi bi-mic"></i></span>
-                <h3 class="h5 card-title">Áudio e locução</h3>
-                <p class="card-text">Gravação em estúdio para vídeos, spots e podcasts, com áudio limpo e profissional.</p>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="card card-servico h-100">
-              <div class="card-body">
-                <span class="icone-servico" aria-hidden="true"><i class="bi bi-window"></i></span>
-                <h3 class="h5 card-title">Landing pages</h3>
-                <p class="card-text">Páginas simples e rápidas para receber quem clicou no anúncio e transformar a visita em contato.</p>
-              </div>
-            </article>
-          </div>
+              <p class="servico-bom-para"><strong>Bom para:</strong> clínicas, imobiliárias e lojas que querem agenda e visitas.</p>
+            </div>
+          </article>
+
+          <article class="card servico servico-areia">
+            <div class="card-body">
+              <i class="bi bi-camera-reels servico-icone" aria-hidden="true"></i>
+              <h3>Vídeo para anúncio</h3>
+              <p>Roteiro, gravação e edição de Reels feitos para prender a atenção nos primeiros segundos.</p>
+              <p class="servico-bom-para"><strong>Bom para:</strong> estética e odontologia, que vendem pelo antes e depois.</p>
+            </div>
+          </article>
+
+          <article class="card servico servico-escuro">
+            <div class="card-body">
+              <i class="bi bi-airplane servico-icone" aria-hidden="true"></i>
+              <h3>Captação com drone</h3>
+              <p>Imagens aéreas com drone próprio, de fachadas, terrenos, condomínios e pátios de carros.</p>
+              <p class="servico-bom-para"><strong>Bom para:</strong> imobiliárias e concessionárias.</p>
+            </div>
+          </article>
         </div>
+
+        <!-- Serviços que complementam: lista simples, sem cartão -->
+        <h3 class="mt-5 mb-3 h5">Também fazemos</h3>
+        <ul class="servicos-extra">
+          <li><i class="bi bi-phone" aria-hidden="true"></i><div><strong>Social media.</strong> Calendário, artes e legendas para o perfil ter constância.</div></li>
+          <li><i class="bi bi-mic" aria-hidden="true"></i><div><strong>Áudio e locução.</strong> Gravação limpa para vídeos, spots e podcasts.</div></li>
+          <li><i class="bi bi-window" aria-hidden="true"></i><div><strong>Landing pages.</strong> Uma página rápida para receber quem clicou no anúncio.</div></li>
+        </ul>
       </div>
     </section>
 
