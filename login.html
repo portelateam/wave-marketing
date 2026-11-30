@@ -8,7 +8,9 @@
 
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/componentes.css">
+  <link rel="stylesheet" href="assets/css/temas.css">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <script src="assets/js/tema-inicial.js"></script>
 </head>
@@ -16,15 +18,15 @@
 
   <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
-  <header>
-    <nav class="navbar navbar-wave" aria-label="Menu da área do cliente">
+  <header class="topo">
+    <nav class="navbar navbar-dark" aria-label="Menu da área do cliente">
       <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-          <img src="assets/img/logo-icone.svg" alt="" width="36" height="36">
+        <a class="navbar-brand marca" href="index.html">
+          <img src="assets/img/logo-icone.svg" alt="" width="34" height="34">
           <span>WAVE</span>
         </a>
         <div class="d-flex align-items-center gap-2">
-          <a href="index.html" class="nav-link d-none d-sm-inline"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao site</a>
+          <a href="index.html" class="nav-link d-none d-sm-inline me-2"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao site</a>
           <button class="btn btn-icone" type="button" data-alternar-tema aria-label="Ativar modo escuro">
             <i class="bi bi-moon-stars" aria-hidden="true"></i>
           </button>
@@ -38,15 +40,24 @@
   </header>
 
   <main id="conteudo" tabindex="-1" class="area-login">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-5">
+    <div class="container login-grade">
+      <!-- Lado de apresentação: o que o cliente encontra aqui -->
+      <div class="login-apresentacao">
+        <h2>Relatórios e aprovações num lugar só</h2>
+        <ul>
+          <li><i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i> O relatório de cada mês, com investido, contatos e custo por contato</li>
+          <li><i class="bi bi-check2-square" aria-hidden="true"></i> Os vídeos e posts esperando a sua aprovação</li>
+          <li><i class="bi bi-calendar-event" aria-hidden="true"></i> As próximas datas de gravação</li>
+        </ul>
+      </div>
+
+      <div class="login-formulario">
 
           <!-- Formulário de login -->
-          <section id="bloco-login" class="card p-4 p-md-5" aria-labelledby="titulo-login">
+          <section id="bloco-login" class="cartao-login" aria-labelledby="titulo-login">
             <div class="text-center mb-4">
               <img src="assets/img/logo-icone.svg" alt="" width="56" height="56">
-              <h1 id="titulo-login" class="h3 mt-3">Área do cliente</h1>
+              <h1 id="titulo-login" class="titulo-login">Área do cliente</h1>
               <p class="texto-suave mb-0">Entre para ver seus relatórios e aprovar conteúdos.</p>
             </div>
 
@@ -84,35 +95,34 @@
               <button type="submit" class="btn btn-coral btn-lg w-100">Entrar</button>
             </form>
 
-            <p class="small texto-suave text-center mt-4 mb-0">
+            <p class="aviso-demo">
               <i class="bi bi-info-circle" aria-hidden="true"></i>
-              Página de demonstração do projeto acadêmico: não existe servidor, então qualquer
-              e-mail válido e senha com 6 caracteres entram.
+              <span><strong>Página de demonstração.</strong> Este projeto acadêmico não tem servidor, então
+              não existe conta de verdade: qualquer e-mail válido com senha de 6 caracteres entra, e só o
+              e-mail fica guardado no seu navegador.</span>
             </p>
           </section>
 
           <!-- Painel que aparece depois do login -->
-          <section id="bloco-logado" class="card p-4 p-md-5 d-none" aria-labelledby="titulo-logado" tabindex="-1">
-            <h1 id="titulo-logado" class="h3">Olá! 👋</h1>
+          <section id="bloco-logado" class="cartao-login d-none" aria-labelledby="titulo-logado" tabindex="-1">
+            <h1 id="titulo-logado" class="titulo-login">Olá!</h1>
             <p class="texto-suave">Você entrou como <strong id="usuario-logado"></strong>.</p>
             <div class="row g-3 my-2">
               <div class="col-6">
-                <div class="item-lista text-center">
+                <div class="atalho-cliente">
                   <i class="bi bi-file-earmark-bar-graph fs-3 d-block mx-0" aria-hidden="true"></i>
                   Relatório de novembro
                 </div>
               </div>
               <div class="col-6">
-                <div class="item-lista text-center">
+                <div class="atalho-cliente">
                   <i class="bi bi-check2-square fs-3 d-block mx-0" aria-hidden="true"></i>
                   2 vídeos para aprovar
                 </div>
               </div>
             </div>
-            <button type="button" id="sair" class="btn btn-outline-wave w-100 mt-3">Sair</button>
+            <button type="button" id="sair" class="btn btn-contorno w-100 mt-3">Sair</button>
           </section>
-
-        </div>
       </div>
     </div>
   </main>
@@ -146,7 +156,7 @@
     <div class="offcanvas-body">
       <fieldset class="mb-4">
         <legend class="h6">Tema</legend>
-        <button type="button" class="btn btn-outline-wave w-100" data-alternar-tema aria-label="Ativar modo escuro">
+        <button type="button" class="btn btn-contorno w-100" data-alternar-tema aria-label="Ativar modo escuro">
           <i class="bi bi-moon-stars" aria-hidden="true"></i> Alternar claro / escuro
         </button>
       </fieldset>
@@ -154,9 +164,9 @@
       <fieldset class="mb-4">
         <legend class="h6">Tamanho do texto</legend>
         <div class="btn-group w-100" role="group" aria-label="Tamanho do texto">
-          <button type="button" class="btn btn-outline-wave" data-fonte="-1" aria-label="Diminuir texto">A−</button>
-          <button type="button" class="btn btn-outline-wave" data-fonte="0" aria-label="Texto no tamanho padrão">A</button>
-          <button type="button" class="btn btn-outline-wave" data-fonte="1" aria-label="Aumentar texto">A+</button>
+          <button type="button" class="btn btn-contorno" data-fonte="-1" aria-label="Diminuir texto">A−</button>
+          <button type="button" class="btn btn-contorno" data-fonte="0" aria-label="Texto no tamanho padrão">A</button>
+          <button type="button" class="btn btn-contorno" data-fonte="1" aria-label="Aumentar texto">A+</button>
         </div>
         <p class="small texto-suave mt-2 mb-0" aria-live="polite">Tamanho atual: <span id="tamanho-atual">100%</span></p>
       </fieldset>
@@ -190,7 +200,7 @@
 
   <footer class="rodape rodape-simples">
     <div class="container">
-      <p class="small mb-0">© <span data-ano></span> WAVE Marketing · Projeto acadêmico (UniCEUB) por Caio Portela Marques.</p>
+      <p class="rodape-credito mt-0">© <span data-ano></span> WAVE Marketing. Projeto acadêmico (UniCEUB) por Caio Portela Marques.</p>
     </div>
   </footer>
 
@@ -198,9 +208,6 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/tema.js"></script>
   <script src="assets/js/acessibilidade.js"></script>
-  <script src="assets/js/pesquisa.js"></script>
-  <script src="assets/js/carrossel.js"></script>
-  <script src="assets/js/formulario.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/login.js"></script>
 </body>

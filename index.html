@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/icons/bootstrap-icons.min.css">
   <!-- Estilo próprio da WAVE -->
-  <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/componentes.css">
+  <link rel="stylesheet" href="assets/css/temas.css">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar" claro→escuro) -->
   <script src="assets/js/tema-inicial.js"></script>
@@ -607,7 +607,7 @@
     <div class="offcanvas-body">
       <fieldset class="mb-4">
         <legend class="h6">Tema</legend>
-        <button type="button" class="btn btn-outline-wave w-100" data-alternar-tema aria-label="Ativar modo escuro">
+        <button type="button" class="btn btn-contorno w-100" data-alternar-tema aria-label="Ativar modo escuro">
           <i class="bi bi-moon-stars" aria-hidden="true"></i> Alternar claro / escuro
         </button>
       </fieldset>
@@ -615,9 +615,9 @@
       <fieldset class="mb-4">
         <legend class="h6">Tamanho do texto</legend>
         <div class="btn-group w-100" role="group" aria-label="Tamanho do texto">
-          <button type="button" class="btn btn-outline-wave" data-fonte="-1" aria-label="Diminuir texto">A−</button>
-          <button type="button" class="btn btn-outline-wave" data-fonte="0" aria-label="Texto no tamanho padrão">A</button>
-          <button type="button" class="btn btn-outline-wave" data-fonte="1" aria-label="Aumentar texto">A+</button>
+          <button type="button" class="btn btn-contorno" data-fonte="-1" aria-label="Diminuir texto">A−</button>
+          <button type="button" class="btn btn-contorno" data-fonte="0" aria-label="Texto no tamanho padrão">A</button>
+          <button type="button" class="btn btn-contorno" data-fonte="1" aria-label="Aumentar texto">A+</button>
         </div>
         <p class="small texto-suave mt-2 mb-0" aria-live="polite">Tamanho atual: <span id="tamanho-atual">100%</span></p>
       </fieldset>

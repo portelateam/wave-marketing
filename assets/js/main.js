@@ -4,11 +4,11 @@
    agir, então este mesmo arquivo serve para as duas páginas.
    ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  WAVE.tema.iniciar();
-  WAVE.acessibilidade.iniciar();
-  WAVE.pesquisa.iniciar();
-  WAVE.carrossel.iniciar();
-  WAVE.formulario.iniciar();
+  // A página de login não carrega todos os módulos, por isso
+  // cada um só é iniciado se o arquivo dele estiver na página.
+  ["tema", "acessibilidade", "pesquisa", "carrossel", "formulario"].forEach((modulo) => {
+    if (WAVE[modulo]) WAVE[modulo].iniciar();
+  });
 
   // Links de contato saem do WAVE.config
   document.querySelectorAll("[data-link-whatsapp]").forEach((a) => (a.href = WAVE.linkWhatsapp()));

@@ -1,0 +1,131 @@
+/* =========================================================
+   WAVE Marketing — temas.css (versão 2)
+   Modo escuro, alto contraste e as opções do painel de
+   acessibilidade. Quase tudo aqui só troca variáveis.
+   ========================================================= */
+
+/* ---------- Modo escuro ---------- */
+[data-tema="escuro"] {
+  --cor-fundo: #081629;
+  --cor-fundo-alt: #0F2442;
+  --cor-texto: #F4EFE6;          /* 15,6:1 no fundo */
+  --cor-texto-suave: #A9B8CF;    /* 7,2:1 no fundo alternativo */
+  --cor-link: #4DA3FF;           /* 6,0:1 no fundo alternativo */
+  --cor-card: #12294A;
+  --cor-borda: #2A4470;
+  --cor-campo: #6F86AB;          /* 3,8:1 no cartão */
+}
+[data-tema="escuro"] .servico-areia {
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto);
+}
+[data-tema="escuro"] .servico-areia .servico-icone { color: var(--wave-ceu); }
+[data-tema="escuro"] .secao-escura,
+[data-tema="escuro"] .rodape { background: #0B1F3A; }
+[data-tema="escuro"] .pacote-destaque {
+  background: #0B1F3A;
+  border-color: var(--wave-onda);
+}
+[data-tema="escuro"] .contador,
+[data-tema="escuro"] .etapa-numero,
+[data-tema="escuro"] .indicadores .active {
+  background: var(--wave-ceu);
+  border-color: var(--wave-ceu);
+  color: var(--wave-profundo);
+}
+[data-tema="escuro"] .etapa-numero { box-shadow: 0 0 0 6px var(--cor-fundo-alt); }
+[data-tema="escuro"] .accordion-item,
+[data-tema="escuro"] .accordion-button {
+  background: var(--cor-card);
+  color: var(--cor-texto);
+}
+
+/* ---------- Painel de acessibilidade (offcanvas) ---------- */
+.offcanvas {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+.offcanvas legend {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.offcanvas .btn-contorno { color: var(--cor-link); }
+
+/* ---------- Destacar links ---------- */
+[data-links="sim"] a:not(.btn) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  font-weight: 700;
+}
+
+/* ---------- Mais espaço entre linhas, letras e palavras (WCAG 1.4.12) ---------- */
+[data-espaco="sim"] body {
+  line-height: 1.9;
+  letter-spacing: .04em;
+  word-spacing: .12em;
+}
+
+/* ---------- Reduzir animações ---------- */
+[data-animacao="sim"] *,
+[data-animacao="sim"] *::before,
+[data-animacao="sim"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+[data-animacao="sim"] .onda-hero .linha { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Alto contraste: preto, branco e amarelo ---------- */
+[data-contraste="sim"] {
+  --cor-fundo: #000000;
+  --cor-fundo-alt: #000000;
+  --cor-texto: #FFFFFF;
+  --cor-texto-suave: #FFFFFF;
+  --cor-link: #FFD400;           /* 14,7:1 */
+  --cor-card: #000000;
+  --cor-borda: #FFFFFF;
+  --cor-campo: #FFFFFF;
+  --wave-profundo: #000000;
+  --wave-ceu: #FFD400;
+  --wave-onda: #FFFFFF;
+}
+[data-contraste="sim"] .hero,
+[data-contraste="sim"] .topo .navbar,
+[data-contraste="sim"] .secao-escura,
+[data-contraste="sim"] .rodape,
+[data-contraste="sim"] .servico-areia,
+[data-contraste="sim"] .servico-escuro,
+[data-contraste="sim"] .pacote-destaque,
+[data-contraste="sim"] .carrossel {
+  background: #000000;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+}
+[data-contraste="sim"] .hero-apoio,
+[data-contraste="sim"] .topo .nav-link,
+[data-contraste="sim"] .rodape a,
+[data-contraste="sim"] .legenda-formato,
+[data-contraste="sim"] .pacote-destaque { color: #FFFFFF; }
+[data-contraste="sim"] .btn-coral,
+[data-contraste="sim"] .selo,
+[data-contraste="sim"] .contador,
+[data-contraste="sim"] .etapa-numero,
+[data-contraste="sim"] .indicadores .active {
+  background: #FFD400;
+  border-color: #FFD400;
+  color: #000000;
+}
+[data-contraste="sim"] .onda-hero .linha-3 { stroke: #FFD400; }
+[data-contraste="sim"] .form-control,
+[data-contraste="sim"] .form-select,
+[data-contraste="sim"] .input-group-text,
+[data-contraste="sim"] .accordion-item,
+[data-contraste="sim"] .accordion-button {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+[data-contraste="sim"] img[src*="formato-"] { filter: grayscale(1) contrast(1.3); }
