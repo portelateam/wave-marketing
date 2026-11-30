@@ -10,6 +10,38 @@ const CONFIG = {
   instagram: "wavemarketing.df"
 };
 
+/* ---------- Modo claro / escuro ----------
+   Troca o atributo data-tema no <html> e salva a escolha. */
+function salvar(chave, valor) {
+  try {
+    localStorage.setItem(chave, valor);
+  } catch (e) { /* sem localStorage: a escolha vale só nesta visita */ }
+}
+
+function aplicarTema(tema) {
+  const html = document.documentElement;
+  html.dataset.tema = tema;
+  html.dataset.bsTheme = tema === "escuro" ? "dark" : "light";
+  salvar("wave-tema", tema);
+
+  // Atualiza o ícone e o texto de todos os botões de tema
+  document.querySelectorAll("[data-alternar-tema]").forEach((botao) => {
+    const escuro = tema === "escuro";
+    botao.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
+    botao.querySelector("i").className = escuro ? "bi bi-sun" : "bi bi-moon-stars";
+  });
+}
+
+function iniciarTema() {
+  aplicarTema(document.documentElement.dataset.tema || "claro");
+  document.querySelectorAll("[data-alternar-tema]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const atual = document.documentElement.dataset.tema;
+      aplicarTema(atual === "escuro" ? "claro" : "escuro");
+    });
+  });
+}
+
 /* ---------- Abas de pesquisa ----------
    Ao digitar, esconde os itens que não têm o termo
    e atualiza o contador de cada aba. */
@@ -171,6 +203,7 @@ function iniciarVoltarTopo() {
 /* ---------- Inicialização ----------
    Chama todas as funções quando a página termina de carregar. */
 document.addEventListener("DOMContentLoaded", () => {
+  iniciarTema();
   iniciarBusca();
   iniciarCarrossel();
   iniciarContatos();

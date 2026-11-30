@@ -12,6 +12,8 @@
   <!-- Estilo próprio da WAVE -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar" claro→escuro) -->
+  <script src="assets/js/tema-inicial.js"></script>
 </head>
 <body>
 
@@ -38,6 +40,11 @@
             <li class="nav-item"><a class="nav-link" href="#pacotes">Pacotes</a></li>
             <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
             <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Área do cliente</a></li>
+            <li class="nav-item">
+              <button class="btn btn-icone" type="button" data-alternar-tema aria-label="Ativar modo escuro">
+                <i class="bi bi-moon-stars" aria-hidden="true"></i>
+              </button>
+            </li>
           </ul>
         </div>
       </div>

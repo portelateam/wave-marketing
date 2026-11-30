@@ -397,3 +397,59 @@ section[id] {
   opacity: 1;
   visibility: visible;
 }
+
+/* ---------- 14. Modo escuro ----------
+   Só troca as variáveis; os componentes já usam var(--...) */
+[data-tema="escuro"] {
+  --cor-fundo: #0B1F3A;
+  --cor-fundo-alt: #102847;
+  --cor-texto: #F4EFE6;          /* 14,42:1 */
+  --cor-texto-suave: #A9B8CF;    /* 7,37:1 no fundo alternativo */
+  --cor-link: #4DA3FF;           /* 6,29:1 */
+  --cor-card: #132B4F;
+  --cor-borda: #2A4470;
+}
+[data-tema="escuro"] .secao-escura {
+  background: #07152A;
+}
+[data-tema="escuro"] .secao-escura .card {
+  --cor-link: #4DA3FF;
+  --cor-texto-suave: #A9B8CF;
+}
+[data-tema="escuro"] .form-control,
+[data-tema="escuro"] .form-select {
+  background-color: #0B1F3A;
+  color: #F4EFE6;
+  border-color: #6F86AB;         /* 3,82:1 */
+}
+[data-tema="escuro"] .accordion-item,
+[data-tema="escuro"] .accordion-button {
+  background: var(--cor-card);
+  color: var(--cor-texto);
+}
+[data-tema="escuro"] .numero-passo,
+[data-tema="escuro"] .contador,
+[data-tema="escuro"] .selo {
+  background: var(--wave-ceu);
+  color: var(--wave-profundo);
+}
+[data-tema="escuro"] .card-servico:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+}
+[data-tema="escuro"] .icone-servico {
+  background: rgba(77, 163, 255, .15);
+}
+
+/* Botão redondo só com ícone (tema, acessibilidade) */
+.btn-icone {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  background: transparent;
+}
+.btn-icone:hover {
+  color: var(--cor-link);
+  border-color: var(--cor-link);
+}
