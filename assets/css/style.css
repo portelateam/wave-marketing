@@ -1,0 +1,83 @@
+/* =========================================================
+   WAVE Marketing — folha de estilo principal
+   Projeto Final de Desenvolvimento de Interfaces (UniCEUB)
+   Autor: Caio Portela Marques
+   Obs.: o Bootstrap 5 cuida do grid e dos componentes;
+   aqui ficam a identidade visual da WAVE e os ajustes.
+   ========================================================= */
+
+/* ---------- 1. Fontes locais (Sora e Inter) ---------- */
+@font-face {
+  font-family: "Sora";
+  src: url("../fonts/sora-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("../fonts/sora-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* ---------- 2. Paleta da WAVE (variáveis) ---------- */
+:root {
+  --wave-profundo: #0B1F3A;   /* azul profundo: textos e fundo escuro */
+  --wave-onda: #1F6FEB;       /* azul onda: cor principal da marca */
+  --wave-onda-texto: #1858C4; /* azul onda escurecido p/ texto (WCAG AA) */
+  --wave-ceu: #4DA3FF;        /* azul céu: destaques no modo escuro */
+  --wave-areia: #F4EFE6;      /* areia: fundo de seções */
+  --wave-coral: #FF6B4A;      /* coral: só nos botões de ação */
+
+  /* cores usadas pelos componentes (mudam no modo escuro) */
+  --cor-fundo: #FFFFFF;
+  --cor-fundo-alt: var(--wave-areia);
+  --cor-texto: var(--wave-profundo);
+  --cor-texto-suave: #4A5A73;
+  --cor-link: var(--wave-onda-texto);
+  --cor-card: #FFFFFF;
+  --cor-borda: #DCD5C8;
+
+  --fonte-titulo: "Sora", system-ui, sans-serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+  --raio: 14px;
+  --tamanho-base: 100%;
+}
+
+/* ---------- 3. Base ---------- */
+html {
+  font-size: var(--tamanho-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+a {
+  color: var(--cor-link);
+}
+
+.texto-suave {
+  color: var(--cor-texto-suave);
+}
