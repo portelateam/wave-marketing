@@ -53,3 +53,33 @@ function iniciarBusca() {
   campo.addEventListener("input", filtrar);
   filtrar(); // preenche os contadores ao abrir a página
 }
+
+/* ---------- Carrossel ----------
+   Botão para pausar e retomar a troca automática. */
+function iniciarCarrossel() {
+  const elemento = document.getElementById("carrossel");
+  const botao = document.getElementById("pausar-carrossel");
+  if (!elemento || !botao) return;
+
+  const carrossel = bootstrap.Carousel.getOrCreateInstance(elemento);
+  let pausado = false;
+
+  botao.addEventListener("click", () => {
+    pausado = !pausado;
+    if (pausado) {
+      carrossel.pause();
+    } else {
+      carrossel.cycle();
+    }
+    botao.setAttribute("aria-pressed", pausado);
+    botao.querySelector("span").textContent = pausado ? "Continuar" : "Pausar";
+    botao.querySelector("i").className = pausado ? "bi bi-play-fill" : "bi bi-pause-fill";
+  });
+}
+
+/* ---------- Inicialização ----------
+   Chama todas as funções quando a página termina de carregar. */
+document.addEventListener("DOMContentLoaded", () => {
+  iniciarBusca();
+  iniciarCarrossel();
+});

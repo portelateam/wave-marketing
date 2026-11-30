@@ -248,3 +248,74 @@ section[id] {
   color: var(--cor-texto);
   border-color: var(--cor-borda);
 }
+
+/* ---------- 9. Carrossel ---------- */
+.carrossel-wave {
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+/* Legenda à esquerda, sobre a parte escura da imagem (contraste alto) */
+.legenda-carrossel {
+  left: 8%;
+  right: auto;
+  bottom: 30%;
+  max-width: 45%;
+  text-align: left;
+  color: #F4EFE6;
+}
+.legenda-carrossel h3 {
+  color: #FFFFFF;
+}
+@media (max-width: 767px) {
+  .legenda-carrossel {
+    position: static;
+    max-width: 100%;
+    background: var(--wave-profundo);
+    padding: 1rem 1.25rem 2.5rem;
+  }
+}
+
+/* ---------- 10. Pacotes ---------- */
+.card-pacote {
+  position: relative;
+}
+.card-pacote.destaque {
+  border: 2px solid var(--wave-onda);
+  box-shadow: 0 12px 28px rgba(31, 111, 235, .18);
+}
+.selo {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--wave-profundo);
+  color: var(--wave-ceu);
+  font-size: .8rem;
+  font-weight: 600;
+  padding: .25rem .9rem;
+  border-radius: 20px;
+}
+.preco {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.preco span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+.lista-check {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+.lista-check li {
+  padding: .3rem 0;
+}
+.lista-check li::before {
+  content: "✓";
+  color: var(--cor-link);
+  font-weight: 700;
+  margin-right: .5rem;
+}

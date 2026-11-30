@@ -326,6 +326,131 @@
       </div>
     </section>
 
+    <!-- ===================== CARROSSEL DE TRABALHOS ===================== -->
+    <section id="trabalhos" class="secao secao-alt">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="rotulo">04 · Trabalhos</p>
+          <h2>O que a gente entrega</h2>
+          <p class="texto-suave">Imagens ilustrativas. As fotos dos projetos reais entram aqui em breve.</p>
+        </div>
+
+        <div id="carrossel" class="carousel slide carrossel-wave" data-bs-ride="carousel" data-bs-interval="6000"
+             aria-roledescription="carrossel" aria-label="Exemplos de trabalhos da WAVE">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Tráfego pago"></button>
+            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="1" aria-label="Slide 2: Vídeo"></button>
+            <button type="button" data-bs-target="#carrossel" data-bs-slide-to="2" aria-label="Slide 3: Drone"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="1 de 3">
+              <img src="assets/img/slide-trafego.svg" class="d-block w-100" width="1200" height="500"
+                   alt="Gráfico de barras crescendo com uma linha coral subindo, representando resultados de anúncios">
+              <div class="carousel-caption legenda-carrossel">
+                <h3 class="h4">Tráfego pago</h3>
+                <p>Campanhas no Meta e no Google com acompanhamento semanal.</p>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 de 3">
+              <img src="assets/img/slide-video.svg" class="d-block w-100" width="1200" height="500"
+                   alt="Câmera de vídeo azul com luz de gravação acesa">
+              <div class="carousel-caption legenda-carrossel">
+                <h3 class="h4">Vídeos para anúncio</h3>
+                <p>Reels e criativos gravados e editados pelo nosso time.</p>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 de 3">
+              <img src="assets/img/slide-drone.svg" class="d-block w-100" width="1200" height="500"
+                   alt="Drone sobrevoando prédios da cidade">
+              <div class="carousel-caption legenda-carrossel">
+                <h3 class="h4">Imagens com drone</h3>
+                <p>Vista aérea de imóveis, lojas e eventos.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carrossel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carrossel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Próximo</span>
+          </button>
+        </div>
+
+        <!-- Botão de pausar: conteúdo que se move sozinho precisa de pausa (WCAG 2.2.2) -->
+        <div class="text-center mt-3">
+          <button id="pausar-carrossel" class="btn btn-sm btn-outline-wave" type="button" aria-pressed="false">
+            <i class="bi bi-pause-fill" aria-hidden="true"></i> <span>Pausar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PACOTES ===================== -->
+    <section id="pacotes" class="secao">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="rotulo">05 · Pacotes</p>
+          <h2>Escolha o tamanho da sua onda</h2>
+          <p class="texto-suave">Valores mensais. A verba de anúncio é paga direto às plataformas.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <article class="card card-pacote h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h4">Maresia</h3>
+                <p class="texto-suave">Para quem está começando a anunciar.</p>
+                <p class="preco">R$ 1.200<span>/mês</span></p>
+                <ul class="lista-check">
+                  <li>Gestão de tráfego no Meta</li>
+                  <li>2 vídeos por mês</li>
+                  <li>Relatório mensal</li>
+                </ul>
+                <a href="#contato" class="btn btn-outline-wave mt-auto" data-pacote="Maresia">Quero o Maresia</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card card-pacote destaque h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="selo">Mais escolhido</span>
+                <h3 class="h4">Onda</h3>
+                <p class="texto-suave">Anúncio e conteúdo andando juntos.</p>
+                <p class="preco">R$ 2.000<span>/mês</span></p>
+                <ul class="lista-check">
+                  <li>Gestão de tráfego no Meta</li>
+                  <li>4 vídeos por mês</li>
+                  <li>Social media (8 posts)</li>
+                  <li>Reunião mensal de resultado</li>
+                </ul>
+                <a href="#contato" class="btn btn-coral mt-auto" data-pacote="Onda">Quero o Onda</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card card-pacote h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h4">Maré</h3>
+                <p class="texto-suave">Presença completa, com drone.</p>
+                <p class="preco">R$ 3.000<span>/mês</span></p>
+                <ul class="lista-check">
+                  <li>Meta Ads e Google Ads</li>
+                  <li>6 vídeos por mês</li>
+                  <li>Social media (12 posts)</li>
+                  <li>1 captação com drone</li>
+                </ul>
+                <a href="#contato" class="btn btn-outline-wave mt-auto" data-pacote="Maré">Quero o Maré</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
