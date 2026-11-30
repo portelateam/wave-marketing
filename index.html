@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="assets/vendor/icons/bootstrap-icons.min.css">
   <!-- Estilo próprio da WAVE -->
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/componentes.css">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar" claro→escuro) -->
   <script src="assets/js/tema-inicial.js"></script>
@@ -20,12 +22,12 @@
   <!-- Link para pular direto ao conteúdo (acessibilidade para teclado e leitor de tela) -->
   <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- ===================== CABEÇALHO / MENU ===================== -->
-  <header>
-    <nav class="navbar navbar-expand-lg fixed-top navbar-wave" aria-label="Menu principal">
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="topo">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Menu principal">
       <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
-          <img src="assets/img/logo-icone.svg" alt="" width="36" height="36">
+        <a class="navbar-brand marca" href="#inicio">
+          <img src="assets/img/logo-icone.svg" alt="" width="34" height="34">
           <span>WAVE</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
@@ -33,24 +35,22 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
             <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
-            <li class="nav-item"><a class="nav-link" href="#pesquisa">Pesquisar</a></li>
-            <li class="nav-item"><a class="nav-link" href="#trabalhos">Trabalhos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pesquisa">Seu desafio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#quem-faz">Quem faz</a></li>
             <li class="nav-item"><a class="nav-link" href="#pacotes">Pacotes</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
-            <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Área do cliente</a></li>
-            <li class="nav-item">
+            <li class="nav-item"><a class="nav-link" href="login.html">Área do cliente</a></li>
+            <li class="nav-item d-flex gap-2 my-2 my-lg-0 ms-lg-2">
               <button class="btn btn-icone" type="button" data-alternar-tema aria-label="Ativar modo escuro">
                 <i class="bi bi-moon-stars" aria-hidden="true"></i>
               </button>
-            </li>
-            <li class="nav-item">
               <button class="btn btn-icone" type="button" data-bs-toggle="offcanvas" data-bs-target="#painel-acessibilidade"
                       aria-controls="painel-acessibilidade" aria-label="Abrir opções de acessibilidade">
                 <i class="bi bi-universal-access" aria-hidden="true"></i>
               </button>
             </li>
+            <li class="nav-item ms-lg-2"><a class="btn btn-coral btn-sm" href="#contato">Pedir diagnóstico</a></li>
           </ul>
         </div>
       </div>
@@ -59,28 +59,37 @@
 
   <main id="conteudo" tabindex="-1">
 
-    <!-- ===================== HERO (primeira dobra) ===================== -->
+    <!-- ===================== HERO ===================== -->
     <section id="inicio" class="hero">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <p class="rotulo">Agência de marketing · Sobradinho-DF</p>
-            <h1 class="display-5">Sua marca em movimento.</h1>
-            <p class="lead texto-suave">
-              A gente grava, edita e anuncia. Vídeo, drone e tráfego pago feitos pelo mesmo time,
-              para o seu negócio ser visto por quem está perto e pronto para comprar.
-            </p>
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a href="#contato" class="btn btn-coral btn-lg">Quero um diagnóstico grátis</a>
-              <a href="#servicos" class="btn btn-outline-wave btn-lg">Ver serviços</a>
-            </div>
-          </div>
-          <div class="col-lg-6 text-center">
-            <img src="assets/img/hero.svg" class="img-fluid" width="520" height="460"
-                 alt="Ilustração de um celular mostrando um anúncio, com gráficos de resultado ao redor">
+      <div class="container hero-grade">
+        <div class="hero-texto">
+          <h1>Gravamos, editamos e anunciamos o seu negócio.</h1>
+          <p class="hero-apoio">
+            Vídeo, drone e tráfego pago para empresas de Sobradinho e de todo o DF.
+            Um time só, do roteiro ao anúncio no ar.
+          </p>
+          <div class="hero-acoes">
+            <a href="#contato" class="btn btn-coral btn-lg">Pedir diagnóstico gratuito</a>
+            <a href="#pacotes" class="link-claro">Ver pacotes e preços</a>
           </div>
         </div>
+
+        <!-- Ficha rápida: o que diferencia a WAVE, em fatos -->
+        <dl class="hero-ficha">
+          <div><dt>Onde</dt><dd>Sobradinho, atendendo todo o DF</dd></div>
+          <div><dt>Equipamento</dt><dd>Câmera e drone próprios</dd></div>
+          <div><dt>Anúncios</dt><dd>Meta Ads e Google Ads</dd></div>
+          <div><dt>Prestação de contas</dt><dd>Relatório todo mês, sem jargão</dd></div>
+        </dl>
       </div>
+
+      <!-- Grafismo da marca: a onda que dá nome à WAVE. É desenhada uma
+           vez ao carregar a página e é o único movimento automático do site. -->
+      <svg class="onda-hero" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="linha linha-1" d="M0 120 C 180 40, 360 40, 540 120 S 900 200, 1080 120 S 1350 40, 1440 90"/>
+        <path class="linha linha-2" d="M0 150 C 180 70, 360 70, 540 150 S 900 230, 1080 150 S 1350 70, 1440 120"/>
+        <path class="linha linha-3" d="M0 180 C 180 100, 360 100, 540 180 S 900 260, 1080 180 S 1350 100, 1440 150"/>
+      </svg>
     </section>
 
     <!-- ===================== SERVIÇOS (cartões) ===================== -->

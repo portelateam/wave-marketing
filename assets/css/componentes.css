@@ -1,0 +1,122 @@
+/* =========================================================
+   WAVE Marketing — componentes.css (versão 2)
+   Um bloco por seção, na ordem em que aparecem na página.
+   ========================================================= */
+
+/* ---------- Cabeçalho ----------
+   Fica sempre no azul profundo e se funde com o hero. */
+.topo .navbar {
+  background: var(--wave-profundo);
+  padding-block: .75rem;
+}
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #FFFFFF !important;
+}
+.topo .nav-link {
+  color: #D6DEEA;           /* 12,4:1 sobre o azul profundo */
+  font-weight: 500;
+}
+.topo .nav-link:hover { color: #FFFFFF; }
+.topo .btn-icone {
+  color: #FFFFFF;
+  border-color: #3A5072;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  background: var(--wave-profundo);
+  color: #FFFFFF;
+  padding: clamp(3.5rem, 2rem + 6vw, 7rem) 0 0;
+  overflow: hidden;
+}
+.hero-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--espaco-5);
+  align-items: end;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  max-width: 13ch;
+  margin-bottom: var(--espaco-3);
+}
+.hero-apoio {
+  font-size: 1.1875rem;
+  color: #C9D3E2;           /* 11,1:1 */
+  max-width: 44ch;
+}
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+}
+.link-claro {
+  color: var(--wave-ceu);   /* 6,29:1 */
+  font-weight: 700;
+}
+.link-claro:hover { color: #FFFFFF; }
+
+.hero-ficha {
+  margin: 0 0 .5rem;
+  border-left: 2px solid var(--wave-onda);
+  padding-left: var(--espaco-3);
+}
+.hero-ficha div + div { margin-top: var(--espaco-2); }
+.hero-ficha dt {
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  color: var(--wave-ceu);
+}
+.hero-ficha dd {
+  margin: 0;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+/* A onda: três linhas paralelas, uma em coral */
+.onda-hero {
+  display: block;
+  width: 100%;
+  height: clamp(90px, 12vw, 180px);
+  margin-top: var(--espaco-4);
+}
+.onda-hero .linha {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: desenhar-onda 1.8s cubic-bezier(.6, 0, .2, 1) forwards;
+}
+.onda-hero .linha-1 { stroke: var(--wave-ceu); }
+.onda-hero .linha-2 { stroke: var(--wave-onda); animation-delay: .15s; }
+.onda-hero .linha-3 { stroke: var(--wave-coral); animation-delay: .3s; }
+
+@keyframes desenhar-onda {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 991px) {
+  .hero-grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
+  .topo .navbar-collapse { padding-bottom: 1rem; }
+}
+
+/* Sem animação: a onda já aparece desenhada */
+@media (prefers-reduced-motion: reduce) {
+  .onda-hero .linha { animation: none; stroke-dashoffset: 0; }
+}
