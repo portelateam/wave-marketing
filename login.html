@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Área do cliente da WAVE Marketing.">
+  <title>Área do cliente | WAVE Marketing</title>
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/tema-inicial.js"></script>
+</head>
+<body class="pagina-login">
+
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <nav class="navbar navbar-wave" aria-label="Menu da área do cliente">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="assets/img/logo-icone.svg" alt="" width="36" height="36">
+          <span>WAVE</span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+          <a href="index.html" class="nav-link d-none d-sm-inline"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao site</a>
+          <button class="btn btn-icone" type="button" data-alternar-tema aria-label="Ativar modo escuro">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+          </button>
+          <button class="btn btn-icone" type="button" data-bs-toggle="offcanvas" data-bs-target="#painel-acessibilidade"
+                  aria-controls="painel-acessibilidade" aria-label="Abrir opções de acessibilidade">
+            <i class="bi bi-universal-access" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1" class="area-login">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+
+          <!-- Formulário de login -->
+          <section id="bloco-login" class="card p-4 p-md-5" aria-labelledby="titulo-login">
+            <div class="text-center mb-4">
+              <img src="assets/img/logo-icone.svg" alt="" width="56" height="56">
+              <h1 id="titulo-login" class="h3 mt-3">Área do cliente</h1>
+              <p class="texto-suave mb-0">Entre para ver seus relatórios e aprovar conteúdos.</p>
+            </div>
+
+            <div id="erro-login" class="alert alert-danger d-none" role="alert"></div>
+
+            <form id="form-login" novalidate>
+              <div class="mb-3">
+                <label for="login-email" class="form-label">E-mail</label>
+                <input type="email" id="login-email" class="form-control form-control-lg" required autocomplete="username">
+                <div class="invalid-feedback">Digite um e-mail válido.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="login-senha" class="form-label">Senha</label>
+                <div class="input-group input-group-lg has-validation">
+                  <input type="password" id="login-senha" class="form-control" required minlength="6"
+                         autocomplete="current-password" aria-describedby="dica-senha">
+                  <button class="btn btn-outline-secondary" type="button" id="mostrar-senha"
+                          aria-label="Mostrar senha" aria-pressed="false">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                  <div class="invalid-feedback">A senha precisa ter pelo menos 6 caracteres.</div>
+                </div>
+                <div id="dica-senha" class="form-text">Mínimo de 6 caracteres.</div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="lembrar">
+                  <label class="form-check-label" for="lembrar">Lembrar de mim</label>
+                </div>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#modal-senha">Esqueci a senha</a>
+              </div>
+
+              <button type="submit" class="btn btn-coral btn-lg w-100">Entrar</button>
+            </form>
+
+            <p class="small texto-suave text-center mt-4 mb-0">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              Página de demonstração do projeto acadêmico: não existe servidor, então qualquer
+              e-mail válido e senha com 6 caracteres entram.
+            </p>
+          </section>
+
+          <!-- Painel que aparece depois do login -->
+          <section id="bloco-logado" class="card p-4 p-md-5 d-none" aria-labelledby="titulo-logado" tabindex="-1">
+            <h1 id="titulo-logado" class="h3">Olá! 👋</h1>
+            <p class="texto-suave">Você entrou como <strong id="usuario-logado"></strong>.</p>
+            <div class="row g-3 my-2">
+              <div class="col-6">
+                <div class="item-lista text-center">
+                  <i class="bi bi-file-earmark-bar-graph fs-3 d-block mx-0" aria-hidden="true"></i>
+                  Relatório de novembro
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="item-lista text-center">
+                  <i class="bi bi-check2-square fs-3 d-block mx-0" aria-hidden="true"></i>
+                  2 vídeos para aprovar
+                </div>
+              </div>
+            </div>
+            <button type="button" id="sair" class="btn btn-outline-wave w-100 mt-3">Sair</button>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal "esqueci a senha" -->
+  <div class="modal fade" id="modal-senha" tabindex="-1" aria-labelledby="titulo-modal-senha" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="titulo-modal-senha">Recuperar senha</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p>Fale com a gente pelo WhatsApp e a gente gera uma senha nova para você.</p>
+          <a id="link-whatsapp" href="#" class="btn btn-coral" target="_blank" rel="noopener">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i> Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAINEL DE ACESSIBILIDADE ===================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="painel-acessibilidade" aria-labelledby="titulo-acessibilidade">
+    <div class="offcanvas-header">
+      <h2 class="h5 offcanvas-title" id="titulo-acessibilidade">
+        <i class="bi bi-universal-access" aria-hidden="true"></i> Acessibilidade
+      </h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar painel"></button>
+    </div>
+    <div class="offcanvas-body">
+      <fieldset class="mb-4">
+        <legend class="h6">Tema</legend>
+        <button type="button" class="btn btn-outline-wave w-100" data-alternar-tema aria-label="Ativar modo escuro">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i> Alternar claro / escuro
+        </button>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">Tamanho do texto</legend>
+        <div class="btn-group w-100" role="group" aria-label="Tamanho do texto">
+          <button type="button" class="btn btn-outline-wave" data-fonte="-1" aria-label="Diminuir texto">A−</button>
+          <button type="button" class="btn btn-outline-wave" data-fonte="0" aria-label="Texto no tamanho padrão">A</button>
+          <button type="button" class="btn btn-outline-wave" data-fonte="1" aria-label="Aumentar texto">A+</button>
+        </div>
+        <p class="small texto-suave mt-2 mb-0" aria-live="polite">Tamanho atual: <span id="tamanho-atual">100%</span></p>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">Ajustes de leitura</legend>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-contraste" data-opcao="contraste">
+          <label class="form-check-label" for="op-contraste">Alto contraste</label>
+        </div>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-links" data-opcao="links">
+          <label class="form-check-label" for="op-links">Destacar links</label>
+        </div>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-espaco" data-opcao="espaco">
+          <label class="form-check-label" for="op-espaco">Aumentar espaçamento</label>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="op-animacao" data-opcao="animacao">
+          <label class="form-check-label" for="op-animacao">Reduzir animações</label>
+        </div>
+      </fieldset>
+
+      <button type="button" id="restaurar-acessibilidade" class="btn btn-link px-0">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Restaurar padrão
+      </button>
+    </div>
+  </div>
+
+
+  <footer class="rodape rodape-simples">
+    <div class="container">
+      <p class="small mb-0">© <span id="ano"></span> WAVE Marketing · Projeto acadêmico (UniCEUB) por Caio Portela Marques.</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

@@ -547,3 +547,18 @@ section[id] {
 [data-contraste="sim"] img[src*="hero"] {
   filter: grayscale(1) contrast(1.2);
 }
+
+/* ---------- 16. Página de login ---------- */
+.pagina-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-fundo-alt);
+}
+.area-login {
+  flex: 1;
+  padding: 3rem 0;
+}
+.rodape-simples {
+  padding: 1.25rem 0;
+}
