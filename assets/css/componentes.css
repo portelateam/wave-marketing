@@ -465,3 +465,98 @@
 @media (max-width: 991px) {
   .quem-grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
 }
+
+/* ---------- Pacotes ----------
+   A altura da onda no topo de cada cartão cresce junto
+   com o pacote: Maresia, Onda, Maré. */
+.pacotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-3);
+  align-items: stretch;
+}
+.pacote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  border-radius: var(--raio-bloco);
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+}
+.pacote-destaque {
+  background: var(--wave-profundo);
+  border-color: var(--wave-profundo);
+  color: #C9D3E2;
+  --cor-link: var(--wave-ceu);
+  --cor-texto-suave: #C9D3E2;
+}
+.pacote-destaque h3,
+.pacote-destaque .preco { color: #FFFFFF; }
+.altura-onda {
+  width: 120px;
+  height: 40px;
+  margin-bottom: var(--espaco-2);
+}
+.altura-onda path {
+  fill: none;
+  stroke: var(--wave-onda);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pacote-destaque .altura-onda path { stroke: var(--wave-ceu); }
+.pacote h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: .25rem;
+}
+.pacote-frase { color: var(--cor-texto-suave); }
+.preco {
+  font-family: var(--fonte-titulo);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-block: var(--espaco-2) var(--espaco-3);
+}
+.preco span {
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--cor-texto-suave);
+}
+.lista-entregas {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--espaco-4);
+}
+.lista-entregas li {
+  padding: .45rem 0 .45rem 1.75rem;
+  position: relative;
+}
+.lista-entregas li + li { border-top: 1px solid var(--cor-borda); }
+.pacote-destaque .lista-entregas li + li { border-top-color: #2A4470; }
+.lista-entregas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .95rem;
+  width: 14px;
+  height: 6px;
+  background: url("../img/onda-linha.svg") left center / 28px 6px;
+}
+.selo {
+  position: absolute;
+  top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  right: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  margin: 0;
+  padding: .2rem .75rem;
+  border-radius: 999px;
+  background: var(--wave-coral);
+  color: var(--wave-profundo);
+  font-size: var(--texto-pequeno);
+  font-weight: 700;
+}
+@media (max-width: 991px) {
+  .pacotes { grid-template-columns: 1fr; max-width: 520px; }
+}
