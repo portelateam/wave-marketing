@@ -1,72 +1,94 @@
 # WAVE Marketing — site institucional
 
-Site da WAVE Marketing, agência de marketing de Sobradinho-DF que eu (Caio) tenho com meu sócio, o Brenno. Fiz como Projeto Final da disciplina **Desenvolvimento de Interfaces 2/2026** do UniCEUB, com o Prof. Dr. Felipe Batista da Silva.
+Site da WAVE Marketing, agência de vídeo, drone e tráfego pago de Sobradinho-DF que eu (Caio Portela) tenho com meu sócio, o Brenno. Fiz como Projeto Final da disciplina **Desenvolvimento de Interfaces 2/2026** do UniCEUB.
 
-- **Aluno:** Caio Portela Marques · RA 22605119 · ADS
 - **Site no ar:** https://portelateam.github.io/wave-marketing/
-- **Repositório:** https://github.com/portelateam/wave-marketing
+- **Área do cliente:** https://portelateam.github.io/wave-marketing/login.html
 
 ## Prints
 
 | Modo claro | Modo escuro |
 |---|---|
 | ![Hero no modo claro](docs/prints/01-hero.png) | ![Hero no modo escuro](docs/prints/14-hero-escuro.png) |
-| ![Painel de acessibilidade](docs/prints/12-painel-acessibilidade.png) | ![Página de login](docs/prints/19-login.png) |
+| ![Serviços](docs/prints/02-servicos.png) | ![Pacotes](docs/prints/07-pacotes.png) |
+| ![Painel de acessibilidade](docs/prints/12-painel-acessibilidade.png) | ![Área do cliente](docs/prints/19-login.png) |
+
+## Versões
+
+O histórico de commits mostra as duas versões do site.
+
+- **Versão 1** (12 primeiros commits): atendeu todos os requisitos do trabalho com um layout simples, seções centralizadas e cartões iguais.
+- **Versão 2** (a partir de "Separa o JavaScript em módulos"): depois de uma revisão crítica do site, refiz a identidade visual para ele parecer da WAVE e não de um modelo pronto. O que mudou:
+  - hero no azul profundo com a **onda** desenhada em SVG, que virou o grafismo da marca e reaparece na linha do tempo, nos pacotes e no rodapé;
+  - serviços em blocos de pesos diferentes, com o tipo de cliente de cada um;
+  - a pesquisa passou a partir do problema do cliente ("Qual é o desafio da sua empresa hoje?");
+  - seção nova sobre os sócios;
+  - carrossel com os formatos de entrega, deixando claro que não são trabalhos de clientes;
+  - formulário que abre o WhatsApp com a mensagem pronta, em vez de dizer que os dados foram "recebidos";
+  - CSS dividido em três arquivos e JavaScript dividido em módulos.
 
 ## O que tem no site
 
 | Requisito do trabalho | Onde está |
 |---|---|
-| Cartões | Seção Serviços (6 cartões) e Pacotes (3 cartões) |
-| Cartões explicativos | Seção "Como funciona" (3 passos numerados) |
-| Abas de pesquisa | Seção Pesquisar: campo de busca que filtra 3 abas (Serviços, Nichos, Dúvidas) |
-| Carrossel de imagens | Seção Trabalhos, com botão de pausar |
-| Imagens | Logo, ilustração do hero e 3 ilustrações do carrossel, todas em SVG feitas para o projeto |
-| Contato com formulário | Seção Contato, com validação, máscara de telefone e envio pelo WhatsApp |
+| Cartões | Serviços (3 blocos) e Pacotes (3 cartões) |
+| Cartões explicativos | Linha do tempo "Do primeiro papo ao anúncio no ar" e o resumo do relatório no cartão de tráfego pago |
+| Abas de pesquisa | "Qual é o desafio da sua empresa hoje?": busca com sugestões que filtra 3 abas (Serviços, Segmentos, Dúvidas) |
+| Carrossel de imagens | "O que você recebe", com indicadores nomeados e botão de pausar |
+| Imagens | Logo, favicon e ilustrações SVG feitas para o projeto |
+| Contato com formulário | "Peça o diagnóstico gratuito", com validação e envio pelo WhatsApp |
 | Modo claro/escuro | Botão de lua/sol no menu e no painel de acessibilidade |
-| Aba de acessibilidade | Botão com o ícone de acessibilidade: tamanho do texto, alto contraste, destacar links, espaçamento e reduzir animações |
-| Página de login | `login.html` (Área do cliente) |
+| Aba de acessibilidade | Tamanho do texto, alto contraste, destacar links, espaçamento e reduzir animações |
+| Página de login | `login.html` (área do cliente de demonstração) |
 | Rodapé | Final das duas páginas |
 
 ## Tecnologias
 
-- HTML5 semântico (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- CSS3 com variáveis (`--cor-fundo`, `--cor-link` etc.) para trocar o tema
-- JavaScript puro, sem bibliotecas além do Bootstrap
-- **Bootstrap 5.3** (grid, navbar, carrossel, abas, accordion, offcanvas, modal, validação de formulário)
-- **Bootstrap Icons**
-- Fontes **Sora** (títulos) e **Inter** (textos), salvas no projeto
+- HTML5 semântico e ARIA onde o HTML sozinho não basta
+- CSS3 com variáveis para cor, espaçamento, raio e tipografia, e `clamp()` para os títulos se ajustarem à tela
+- JavaScript puro, organizado em módulos dentro do objeto `WAVE`
+- **Bootstrap 5.3.9** (grid, navbar, abas, accordion, carrossel, offcanvas, modal, validação)
+- **Bootstrap Icons 1.13.2**
+- Fontes **Sora** (títulos, fonte da marca) e **DM Sans** (textos), salvas no projeto
 
-Tudo fica dentro da pasta `assets/`, então o site funciona sem internet e no GitHub Pages sem configuração.
+Tudo fica dentro de `assets/`, então o site funciona sem internet e abrindo o `index.html` direto do computador.
 
 ## Estrutura de pastas
 
 ```
 wave-marketing/
-├── index.html            página principal
-├── login.html            área do cliente (login de demonstração)
-├── README.md
+├── index.html                página principal
+├── login.html                área do cliente (demonstração)
 └── assets/
-    ├── css/style.css     identidade visual, temas e acessibilidade
+    ├── css/
+    │   ├── base.css          tokens da marca, fontes, tipografia, botões, foco
+    │   ├── componentes.css   um bloco por seção, na ordem da página
+    │   └── temas.css         modo escuro, alto contraste e opções do painel
     ├── js/
     │   ├── tema-inicial.js   aplica tema e preferências antes da página aparecer
-    │   ├── script.js         tema, acessibilidade, busca, carrossel, formulário
-    │   └── login.js          formulário de login
-    ├── img/              logo, favicon e ilustrações SVG
-    ├── fonts/            Sora e Inter (.woff2)
-    └── vendor/           Bootstrap e Bootstrap Icons
+    │   ├── config.js         contatos e funções compartilhadas (WAVE.salvar, WAVE.ler...)
+    │   ├── tema.js           modo claro/escuro
+    │   ├── acessibilidade.js painel de acessibilidade
+    │   ├── pesquisa.js       abas de pesquisa
+    │   ├── carrossel.js      pausa e movimento reduzido
+    │   ├── formulario.js     validação, máscara e WhatsApp
+    │   ├── main.js           inicia os módulos
+    │   └── login.js          login de demonstração
+    ├── img/                  logo, favicon, onda e ilustrações SVG
+    ├── fonts/                Sora e DM Sans (.woff2)
+    └── vendor/               Bootstrap e Bootstrap Icons
 ```
 
 ## Identidade visual
 
 | Cor | Hex | Uso |
 |---|---|---|
-| Azul profundo | `#0B1F3A` | Textos, fundo escuro, seção de contato |
-| Azul onda | `#1F6FEB` | Cor da marca, ilustrações, destaque do pacote |
-| Azul onda (texto) | `#1858C4` | Links e rótulos no modo claro (versão mais escura para passar na WCAG) |
-| Azul céu | `#4DA3FF` | Links e destaques no modo escuro |
-| Areia | `#F4EFE6` | Fundo das seções alternadas |
-| Coral | `#FF6B4A` | Só nos botões de ação, sempre com texto azul profundo |
+| Azul profundo | `#0B1F3A` | Hero, seção dos sócios, rodapé, textos |
+| Azul onda | `#1F6FEB` | A onda, ícones e detalhes gráficos |
+| Azul onda (texto) | `#1858C4` | Links no modo claro (versão escurecida para passar na WCAG) |
+| Azul céu | `#4DA3FF` | Links e destaques sobre fundo escuro |
+| Areia | `#F4EFE6` | Fundo de algumas seções e do formulário |
+| Coral | `#FF6B4A` | Só botões de ação, sempre com texto azul profundo |
 
 ### Contraste medido (WCAG 2.1)
 
@@ -74,51 +96,29 @@ wave-marketing/
 |---|---|---|
 | Azul profundo sobre branco | 16,52:1 | AAA |
 | Azul profundo sobre areia | 14,42:1 | AAA |
-| Azul onda `#1F6FEB` sobre areia | 4,05:1 | Reprovado para texto normal → troquei por `#1858C4` (5,67:1) |
-| Texto branco sobre coral | 2,82:1 | Reprovado → botão coral usa texto azul profundo (5,86:1) |
-| Areia sobre azul profundo (modo escuro) | 14,42:1 | AAA |
+| Azul onda `#1F6FEB` sobre areia | 4,05:1 | Reprovado para texto → `#1858C4` (5,67:1) |
+| Texto branco sobre coral | 2,82:1 | Reprovado → botão coral com texto azul profundo (5,86:1) |
+| Texto `#C9D3E2` sobre azul profundo | 11,1:1 | AAA |
 | Azul céu sobre azul profundo | 6,29:1 | AA |
-| Borda dos campos de formulário | 3,82:1 | AA (mínimo de 3:1 para componentes) |
+| Borda dos campos `#77839A` sobre branco | 3,82:1 | AA (componentes pedem 3:1) |
 
-Também rodei o **axe-core** (ferramenta de auditoria de acessibilidade) nas duas páginas, nos temas claro, escuro e alto contraste: **0 violações** das regras WCAG 2.1 A e AA.
+O **axe-core 4.14** rodou nas duas páginas, nos temas claro, escuro e alto contraste: **0 violações** das regras WCAG 2.1 A e AA.
 
 ## Como rodar
 
-1. Baixe ou clone o repositório:
-   ```bash
-   git clone https://github.com/portelateam/wave-marketing.git
-   ```
-2. Abra o `index.html` no navegador. Não precisa instalar nada.
+```bash
+git clone https://github.com/portelateam/wave-marketing.git
+```
 
-Para publicar no GitHub Pages: **Settings → Pages → Branch: main / (root) → Save**.
+Depois é só abrir o `index.html` no navegador. Para publicar: **Settings → Pages → Branch: main / (root)**.
 
-## Passo a passo da construção
+## Decisões que vale saber
 
-Cada etapa virou um commit, e o histórico mostra o site crescendo:
+- **Formulário sem servidor.** O site é estático, então o formulário não guarda nada. Ele valida, monta a mensagem e abre o WhatsApp; o botão se chama "Continuar no WhatsApp" para a pessoa saber o que vai acontecer.
+- **Login de demonstração.** Qualquer e-mail válido com senha de 6 caracteres entra. Só o e-mail fica guardado no navegador, nunca a senha. A própria página avisa isso.
+- **Um único movimento automático.** A onda do hero é desenhada uma vez ao carregar. O carrossel tem botão de pausa e para sozinho se a pessoa pedir menos animação (pelo painel ou pelo sistema).
+- **Contatos provisórios.** WhatsApp, e-mail e Instagram ficam em `assets/js/config.js`.
 
-1. **Estrutura inicial.** Criei as pastas, copiei o Bootstrap, os ícones e as fontes para `assets/`, e defini a paleta da WAVE como variáveis CSS.
-2. **Menu e hero.** Navbar do Bootstrap que vira menu recolhido no celular, logo com o W em forma de onda e a primeira dobra com a frase "Sua marca em movimento". Já aqui medi o coral: com texto branco dava 2,82:1, então o botão ficou com texto escuro.
-3. **Serviços e cartões explicativos.** Seis cartões com ícone e três cartões numerados explicando como funciona o atendimento.
-4. **Abas de pesquisa.** Campo de busca que filtra os itens das três abas ao mesmo tempo. A busca ignora acentos (função `normalizar`), mostra quantos itens sobraram em cada aba e avisa quando nada é encontrado.
-5. **Carrossel e pacotes.** Carrossel do Bootstrap com legendas e um botão de pausa, porque conteúdo que se move sozinho precisa poder ser parado (WCAG 2.2.2). Pacotes Maresia, Onda e Maré, com o Onda em destaque.
-6. **Contato e rodapé.** Formulário com validação do Bootstrap, máscara de telefone, contador de caracteres e mensagem de sucesso com link para continuar no WhatsApp. Como o site não tem servidor, o envio real acontece pelo WhatsApp.
-7. **Modo claro/escuro.** O botão troca o atributo `data-tema` no `<html>` e o CSS troca só as variáveis de cor. A escolha fica salva no `localStorage`; na primeira visita o site segue o tema do sistema operacional.
-8. **Painel de acessibilidade.** Offcanvas do Bootstrap com tamanho do texto (90% a 150%), alto contraste preto e amarelo, destacar links, espaçamento maior e reduzir animações. Se o sistema pede menos movimento (`prefers-reduced-motion`), essa opção já começa ligada.
-9. **Login.** Página `login.html` com mostrar/esconder senha, "lembrar de mim", modal de "esqueci a senha" e um painel simples depois de entrar. É só demonstração: qualquer e-mail válido com senha de 6 caracteres entra, e o navegador guarda apenas o e-mail, nunca a senha.
-10. **Testes e correções.** Tirei prints em computador e celular, rodei o axe-core e corrigi o que apareceu: o texto de ajuda do formulário ficava com 1,22:1 no alto contraste.
+## Uso de IA
 
-## Acessibilidade aplicada
-
-- Link "Pular para o conteúdo" no topo, visível ao navegar pelo teclado
-- Foco visível com contorno coral em todos os elementos clicáveis
-- Textos alternativos descritivos nas imagens; ícones decorativos com `aria-hidden`
-- `aria-label` nos botões que só têm ícone
-- Rótulos (`label`) em todos os campos e mensagens de erro ligadas a eles
-- Resultado da busca anunciado para leitor de tela (`aria-live`)
-- Idioma da página declarado (`lang="pt-BR"`)
-
-## Observações
-
-- WhatsApp, e-mail e Instagram estão provisórios no objeto `CONFIG`, no começo do `script.js`.
-- As imagens do carrossel são ilustrações. As fotos e vídeos reais dos trabalhos entram depois.
-- Usei o Claude (Anthropic) como assistente para gerar e revisar código, medir contraste e escrever a documentação. Os detalhes estão no relatório do trabalho.
+Usei o Claude (Anthropic) como assistente para gerar e revisar o código, medir contraste, rodar os testes e escrever a documentação. Uma revisão crítica feita com outra IA orientou a versão 2. As decisões sobre a marca, o público, os pacotes e o conteúdo foram minhas e do meu sócio.
