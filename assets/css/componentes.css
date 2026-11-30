@@ -560,3 +560,92 @@
 @media (max-width: 991px) {
   .pacotes { grid-template-columns: 1fr; max-width: 520px; }
 }
+
+/* ---------- Contato ---------- */
+.contato-grade {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: var(--espaco-5);
+  align-items: start;
+}
+.contato-direto {
+  list-style: none;
+  padding: 0;
+  margin: var(--espaco-4) 0 0;
+}
+.contato-direto li { padding: .4rem 0; font-weight: 500; }
+.contato-direto i { color: var(--cor-link); margin-right: .5rem; }
+.formulario {
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  border-radius: var(--raio-bloco);
+  background: var(--cor-fundo-alt);
+}
+.formulario .form-label { font-weight: 700; }
+.opcional { font-weight: 400; color: var(--cor-texto-suave); }
+.formulario .form-control,
+.formulario .form-select,
+.formulario .form-check-input {
+  border-color: var(--cor-campo);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+@media (max-width: 991px) {
+  .contato-grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  background: var(--wave-profundo);
+  color: #C9D3E2;
+  padding-top: var(--espaco-5);
+  overflow: hidden;
+}
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--espaco-4);
+}
+.rodape ul { list-style: none; padding: 0; margin: 0; }
+.rodape li { padding: .25rem 0; }
+.rodape a { color: #C9D3E2; text-decoration: none; }
+.rodape a:hover { color: #FFFFFF; text-decoration: underline; }
+.rodape-titulo {
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+.rodape-credito {
+  max-width: none;
+  margin: var(--espaco-5) 0 0;
+  padding-top: var(--espaco-3);
+  border-top: 1px solid #2A4470;
+  font-size: var(--texto-pequeno);
+}
+.onda-rodape {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin-top: var(--espaco-3);
+}
+.onda-rodape path { fill: none; stroke: var(--wave-onda); stroke-width: 3; }
+@media (max-width: 767px) { .rodape-grade { grid-template-columns: 1fr; } }
+
+/* ---------- Voltar ao topo ---------- */
+.voltar-topo {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+  z-index: 1000;
+}
+.voltar-topo.visivel { opacity: 1; visibility: visible; }
