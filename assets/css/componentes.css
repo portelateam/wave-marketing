@@ -220,3 +220,52 @@
 .relatorio-mini dt { font-weight: 700; font-size: var(--texto-pequeno); }
 .relatorio-mini dd { margin: 0; font-size: var(--texto-pequeno); color: var(--cor-texto-suave); }
 @media (max-width: 575px) { .relatorio-mini div { grid-template-columns: 1fr; gap: 0; } }
+
+/* ---------- Como funciona: linha do tempo ----------
+   A onda do hero volta aqui como o fio que liga as etapas. */
+.linha-tempo {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-4);
+  position: relative;
+}
+.linha-tempo::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 0;
+  height: 12px;
+  background: url("../img/onda-linha.svg") repeat-x left center / 120px 12px;
+}
+.etapa { position: relative; }
+.etapa-numero {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--wave-profundo);
+  color: #FFFFFF;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  margin-bottom: var(--espaco-3);
+  box-shadow: 0 0 0 6px var(--cor-fundo-alt);
+}
+.etapa h3 { font-size: 1.25rem; }
+.etapa p { color: var(--cor-texto-suave); margin: 0; }
+
+@media (max-width: 991px) {
+  .linha-tempo { grid-template-columns: 1fr; gap: var(--espaco-3); padding-left: 0; }
+  .linha-tempo::before {
+    top: 0; bottom: 0; left: 22px; right: auto; width: 2px; height: auto;
+    background: var(--wave-onda);
+  }
+  .etapa { display: grid; grid-template-columns: 46px 1fr; column-gap: var(--espaco-3); }
+  .etapa-numero { grid-row: span 2; margin: 0; }
+}
