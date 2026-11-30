@@ -451,7 +451,128 @@
       </div>
     </section>
 
+    <!-- ===================== CONTATO (formulário) ===================== -->
+    <section id="contato" class="secao secao-escura">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <p class="rotulo">06 · Contato</p>
+            <h2>Vamos conversar sobre o seu negócio?</h2>
+            <p>Preencha o formulário e a gente te chama em até 1 dia útil para marcar o diagnóstico gratuito.</p>
+            <ul class="list-unstyled lista-contato mt-4">
+              <li><i class="bi bi-whatsapp" aria-hidden="true"></i> <a id="link-whatsapp" href="#">WhatsApp</a></li>
+              <li><i class="bi bi-envelope" aria-hidden="true"></i> <a id="link-email" href="#">E-mail</a></li>
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Sobradinho, Brasília-DF</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <form id="form-contato" class="card p-4" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nome" class="form-label">Nome *</label>
+                  <input type="text" id="nome" name="nome" class="form-control" required minlength="3" autocomplete="name">
+                  <div class="invalid-feedback">Digite seu nome (mínimo 3 letras).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">E-mail *</label>
+                  <input type="email" id="email" name="email" class="form-control" required autocomplete="email">
+                  <div class="invalid-feedback">Digite um e-mail válido.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="telefone" class="form-label">WhatsApp *</label>
+                  <input type="tel" id="telefone" name="telefone" class="form-control" required
+                         placeholder="(61) 90000-0000" pattern="\(\d{2}\) \d{4,5}-\d{4}" autocomplete="tel">
+                  <div class="invalid-feedback">Use o formato (61) 90000-0000.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="nicho" class="form-label">Seu ramo *</label>
+                  <select id="nicho" name="nicho" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    <option>Clínica odontológica</option>
+                    <option>Clínica de estética</option>
+                    <option>Imobiliária</option>
+                    <option>Automotivo</option>
+                    <option>Escritório ou consultório</option>
+                    <option>Outro</option>
+                  </select>
+                  <div class="invalid-feedback">Escolha uma opção.</div>
+                </div>
+                <div class="col-12">
+                  <label for="pacote" class="form-label">Pacote de interesse</label>
+                  <select id="pacote" name="pacote" class="form-select">
+                    <option value="">Ainda não sei</option>
+                    <option>Maresia</option>
+                    <option>Onda</option>
+                    <option>Maré</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="mensagem" class="form-label">Conte um pouco sobre o seu negócio</label>
+                  <textarea id="mensagem" name="mensagem" class="form-control" rows="4" maxlength="500"
+                            aria-describedby="contador-mensagem"></textarea>
+                  <div id="contador-mensagem" class="form-text">0/500 caracteres</div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="aceite" required>
+                    <label class="form-check-label" for="aceite">
+                      Autorizo a WAVE a entrar em contato comigo pelos dados acima. *
+                    </label>
+                    <div class="invalid-feedback">Marque para podermos te responder.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-coral btn-lg w-100">Enviar mensagem</button>
+                  <p class="small texto-suave mt-2 mb-0">* Campos obrigatórios</p>
+                </div>
+              </div>
+              <!-- Mensagem de sucesso (aparece depois do envio) -->
+              <div id="sucesso-contato" class="alert alert-success mt-3 d-none" role="status" tabindex="-1"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <a class="d-flex align-items-center gap-2 marca-rodape" href="#inicio">
+            <img src="assets/img/logo-icone.svg" alt="" width="32" height="32"> <span>WAVE Marketing</span>
+          </a>
+          <p class="mt-3">Toda grande onda começa pequena. Gravação, edição e anúncio feitos pelo mesmo time, em Sobradinho-DF.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="h6">Navegação</h2>
+          <ul class="list-unstyled">
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#trabalhos">Trabalhos</a></li>
+            <li><a href="#pacotes">Pacotes</a></li>
+            <li><a href="login.html">Área do cliente</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2 class="h6">Redes</h2>
+          <ul class="list-unstyled">
+            <li><a id="link-instagram" href="#"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</a></li>
+            <li><a id="link-whatsapp-rodape" href="#"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="small mb-0">© <span id="ano"></span> WAVE Marketing · Projeto acadêmico de Desenvolvimento de Interfaces (UniCEUB) por Caio Portela Marques.</p>
+    </div>
+  </footer>
+
+  <!-- Botão voltar ao topo -->
+  <a href="#inicio" id="voltar-topo" class="btn btn-coral voltar-topo" aria-label="Voltar ao topo">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </a>
 
   <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="assets/js/script.js"></script>

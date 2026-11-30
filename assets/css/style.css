@@ -319,3 +319,81 @@ section[id] {
   font-weight: 700;
   margin-right: .5rem;
 }
+
+/* ---------- 11. Contato ---------- */
+.secao-escura {
+  background: var(--wave-profundo);
+  color: var(--wave-areia);
+  --cor-link: var(--wave-ceu);       /* 6,29:1 sobre o azul profundo */
+  --cor-texto-suave: #A9B8CF;        /* 8,22:1 sobre o azul profundo */
+}
+.secao-escura h2 {
+  color: #FFFFFF;
+}
+/* O formulário volta a usar as cores do tema atual */
+.secao-escura .card {
+  --cor-link: var(--wave-onda-texto);
+  --cor-texto-suave: #4A5A73;
+}
+.lista-contato li {
+  margin-bottom: .75rem;
+  font-size: 1.05rem;
+}
+.lista-contato i {
+  color: var(--wave-ceu);
+  margin-right: .5rem;
+}
+.form-control,
+.form-select {
+  border-color: #77839A; /* borda com 3:1 de contraste (WCAG 1.4.11) */
+}
+
+/* ---------- 12. Rodapé ---------- */
+.rodape {
+  background: #07152A;
+  color: #C9D3E2;
+  padding: 3.5rem 0 2rem;
+  --cor-link: var(--wave-ceu);
+}
+.rodape a {
+  color: #C9D3E2;
+  text-decoration: none;
+}
+.rodape a:hover {
+  color: var(--wave-ceu);
+  text-decoration: underline;
+}
+.rodape h2 {
+  color: #FFFFFF;
+  font-size: 1rem;
+}
+.marca-rodape {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #FFFFFF !important;
+}
+.rodape hr {
+  border-color: #2A3B57;
+}
+
+/* ---------- 13. Voltar ao topo ---------- */
+.voltar-topo {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s;
+  z-index: 1000;
+}
+.voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+}

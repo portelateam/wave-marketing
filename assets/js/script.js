@@ -77,9 +77,103 @@ function iniciarCarrossel() {
   });
 }
 
+/* ---------- Links de contato ----------
+   Monta os links a partir do CONFIG, para trocar num lugar só. */
+function iniciarContatos() {
+  const linkWhats = `https://wa.me/${CONFIG.whatsapp}`;
+  ["link-whatsapp", "link-whatsapp-rodape"].forEach((id) => {
+    const link = document.getElementById(id);
+    if (link) link.href = linkWhats;
+  });
+  const email = document.getElementById("link-email");
+  if (email) {
+    email.href = `mailto:${CONFIG.email}`;
+    email.textContent = CONFIG.email;
+  }
+  const insta = document.getElementById("link-instagram");
+  if (insta) insta.href = `https://instagram.com/${CONFIG.instagram}`;
+
+  const ano = document.getElementById("ano");
+  if (ano) ano.textContent = new Date().getFullYear();
+}
+
+/* ---------- Formulário de contato ----------
+   Validação com as classes do Bootstrap, máscara de telefone,
+   contador de caracteres e mensagem de sucesso.
+   Não há servidor: o pedido segue pelo WhatsApp. */
+function iniciarFormulario() {
+  const form = document.getElementById("form-contato");
+  if (!form) return;
+
+  const telefone = document.getElementById("telefone");
+  const mensagem = document.getElementById("mensagem");
+  const contador = document.getElementById("contador-mensagem");
+  const sucesso = document.getElementById("sucesso-contato");
+
+  // Máscara: (61) 99999-9999
+  telefone.addEventListener("input", () => {
+    let n = telefone.value.replace(/\D/g, "").slice(0, 11);
+    if (n.length > 6) {
+      n = `(${n.slice(0, 2)}) ${n.slice(2, n.length - 4)}-${n.slice(-4)}`;
+    } else if (n.length > 2) {
+      n = `(${n.slice(0, 2)}) ${n.slice(2)}`;
+    }
+    telefone.value = n;
+  });
+
+  mensagem.addEventListener("input", () => {
+    contador.textContent = `${mensagem.value.length}/500 caracteres`;
+  });
+
+  // Botões dos pacotes já escolhem o pacote no formulário
+  document.querySelectorAll("[data-pacote]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      document.getElementById("pacote").value = botao.dataset.pacote;
+    });
+  });
+
+  form.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      // Leva o foco ao primeiro campo com erro
+      form.querySelector(":invalid").focus();
+      return;
+    }
+
+    const dados = new FormData(form);
+    const texto = `Olá, WAVE! Sou ${dados.get("nome")} (${dados.get("nicho")}). ` +
+      `Pacote: ${dados.get("pacote") || "ainda não sei"}. ${dados.get("mensagem")}`;
+    const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
+
+    sucesso.innerHTML = `<strong>Obrigado, ${dados.get("nome").split(" ")[0]}!</strong> ` +
+      `Recebemos seus dados. Se preferir, <a href="${link}" target="_blank" rel="noopener">` +
+      `envie direto pelo WhatsApp</a>.`;
+    sucesso.classList.remove("d-none");
+    sucesso.focus();
+
+    form.reset();
+    form.classList.remove("was-validated");
+    contador.textContent = "0/500 caracteres";
+  });
+}
+
+/* ---------- Botão voltar ao topo ---------- */
+function iniciarVoltarTopo() {
+  const botao = document.getElementById("voltar-topo");
+  if (!botao) return;
+  window.addEventListener("scroll", () => {
+    botao.classList.toggle("visivel", window.scrollY > 600);
+  });
+}
+
 /* ---------- Inicialização ----------
    Chama todas as funções quando a página termina de carregar. */
 document.addEventListener("DOMContentLoaded", () => {
   iniciarBusca();
   iniciarCarrossel();
+  iniciarContatos();
+  iniciarFormulario();
+  iniciarVoltarTopo();
 });
