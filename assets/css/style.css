@@ -215,3 +215,36 @@ section[id] {
   font-weight: 700;
   margin-bottom: 1rem;
 }
+
+/* ---------- 8. Abas de pesquisa ---------- */
+.abas-wave .nav-link {
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+.abas-wave .nav-link.active {
+  color: var(--cor-link);
+  background: var(--cor-fundo);
+  border-color: var(--cor-borda) var(--cor-borda) var(--cor-fundo);
+}
+.abas-wave {
+  border-bottom-color: var(--cor-borda);
+}
+.contador {
+  background: var(--wave-profundo);
+  color: var(--wave-ceu);
+}
+.item-lista {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  background: var(--cor-card);
+}
+.item-lista i {
+  color: var(--cor-link);
+  margin-right: .35rem;
+}
+.input-group-text {
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}

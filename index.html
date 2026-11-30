@@ -180,6 +180,152 @@
       </div>
     </section>
 
+    <!-- ===================== ABAS DE PESQUISA ===================== -->
+    <section id="pesquisa" class="secao">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="rotulo">03 · Pesquisar</p>
+          <h2>Encontre o que você procura</h2>
+          <p class="texto-suave">Digite uma palavra e veja o resultado em cada aba.</p>
+        </div>
+
+        <!-- Campo de busca -->
+        <div class="row justify-content-center mb-4">
+          <div class="col-lg-7">
+            <label for="campo-busca" class="form-label fw-semibold">Buscar no site</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
+              <input type="search" id="campo-busca" class="form-control"
+                     placeholder="Ex.: drone, imobiliária, preço" aria-describedby="resultado-busca">
+            </div>
+            <p id="resultado-busca" class="small texto-suave mt-2" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Abas (Bootstrap nav-tabs) -->
+        <ul class="nav nav-tabs abas-wave justify-content-center" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="aba-servicos" data-bs-toggle="tab" data-bs-target="#painel-servicos"
+                    type="button" role="tab" aria-controls="painel-servicos" aria-selected="true">
+              Serviços <span class="badge contador" data-contador="painel-servicos"></span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="aba-nichos" data-bs-toggle="tab" data-bs-target="#painel-nichos"
+                    type="button" role="tab" aria-controls="painel-nichos" aria-selected="false">
+              Nichos <span class="badge contador" data-contador="painel-nichos"></span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="aba-duvidas" data-bs-toggle="tab" data-bs-target="#painel-duvidas"
+                    type="button" role="tab" aria-controls="painel-duvidas" aria-selected="false">
+              Dúvidas <span class="badge contador" data-contador="painel-duvidas"></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content pt-4">
+          <!-- Aba 1: serviços -->
+          <div class="tab-pane fade show active" id="painel-servicos" role="tabpanel" aria-labelledby="aba-servicos" tabindex="0">
+            <div class="row g-3">
+              <div class="col-md-6 item-busca" data-busca="tráfego pago anúncios meta instagram facebook google ads">
+                <div class="item-lista"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> <strong>Tráfego pago</strong> — Meta Ads e Google Ads</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="vídeo reels gravação edição roteiro">
+                <div class="item-lista"><i class="bi bi-camera-reels" aria-hidden="true"></i> <strong>Vídeo</strong> — roteiro, gravação e edição</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="drone imagens aéreas filmagem">
+                <div class="item-lista"><i class="bi bi-airplane" aria-hidden="true"></i> <strong>Drone</strong> — imagens aéreas</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="social media instagram conteúdo artes legendas">
+                <div class="item-lista"><i class="bi bi-phone" aria-hidden="true"></i> <strong>Social media</strong> — conteúdo e artes</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="áudio locução estúdio podcast spot">
+                <div class="item-lista"><i class="bi bi-mic" aria-hidden="true"></i> <strong>Áudio</strong> — locução e estúdio</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="site landing page página">
+                <div class="item-lista"><i class="bi bi-window" aria-hidden="true"></i> <strong>Landing page</strong> — página de captação</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aba 2: nichos atendidos -->
+          <div class="tab-pane fade" id="painel-nichos" role="tabpanel" aria-labelledby="aba-nichos" tabindex="0">
+            <div class="row g-3">
+              <div class="col-md-6 item-busca" data-busca="clínica odontológica dentista odonto saúde">
+                <div class="item-lista"><i class="bi bi-heart-pulse" aria-hidden="true"></i> <strong>Clínicas odontológicas</strong> — agenda cheia com anúncio local</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="clínica estética beleza harmonização">
+                <div class="item-lista"><i class="bi bi-stars" aria-hidden="true"></i> <strong>Clínicas de estética</strong> — vídeos de procedimento e antes e depois</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="imobiliária imóveis corretor drone">
+                <div class="item-lista"><i class="bi bi-house-door" aria-hidden="true"></i> <strong>Imobiliárias</strong> — tour em vídeo e imagens de drone</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="automotivo concessionária carros loja de veículos">
+                <div class="item-lista"><i class="bi bi-car-front" aria-hidden="true"></i> <strong>Automotivo</strong> — vitrine de carros em vídeo</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="escritório consultório advocacia contabilidade">
+                <div class="item-lista"><i class="bi bi-briefcase" aria-hidden="true"></i> <strong>Escritórios e consultórios</strong> — autoridade e captação</div>
+              </div>
+              <div class="col-md-6 item-busca" data-busca="comércio local loja academia restaurante">
+                <div class="item-lista"><i class="bi bi-shop" aria-hidden="true"></i> <strong>Comércio local</strong> — ser visto no bairro</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aba 3: dúvidas frequentes -->
+          <div class="tab-pane fade" id="painel-duvidas" role="tabpanel" aria-labelledby="aba-duvidas" tabindex="0">
+            <div class="accordion" id="faq">
+              <div class="accordion-item item-busca" data-busca="preço quanto custa valor pacote investimento">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                    Quanto custa?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                  <div class="accordion-body">Os pacotes começam em R$ 1.200 por mês. A verba dos anúncios é paga direto à plataforma (Meta ou Google) e não entra nesse valor.</div>
+                </div>
+              </div>
+              <div class="accordion-item item-busca" data-busca="contrato fidelidade prazo cancelar">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    Tem fidelidade?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Indicamos pelo menos 3 meses, que é o tempo para os anúncios aprenderem e os vídeos ganharem ritmo. Depois disso o contrato é mensal.</div>
+                </div>
+              </div>
+              <div class="accordion-item item-busca" data-busca="resultado garantia vendas clientes">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                    Vocês garantem resultado?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Não prometemos número de vendas, porque isso depende também do atendimento e do produto. O que garantimos é método, constância e relatório transparente todo mês.</div>
+                </div>
+              </div>
+              <div class="accordion-item item-busca" data-busca="região atendimento brasília sobradinho cidade drone">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                    Vocês atendem fora de Sobradinho?
+                  </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Sim. Gravações e drone atendemos em todo o DF. Gestão de tráfego e social media podem ser feitas de forma remota para qualquer cidade.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="sem-resultado" class="text-center texto-suave mt-4 d-none">
+          Nada encontrado. Tente outra palavra ou <a href="#contato">fale com a gente</a>.
+        </p>
+      </div>
+    </section>
+
   </main>
 
   <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
