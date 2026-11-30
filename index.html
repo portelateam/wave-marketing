@@ -160,7 +160,7 @@
       <div class="container">
         <div class="cabecalho-secao">
           <h2>Do primeiro papo ao anúncio no ar</h2>
-          <p class="texto-suave">Leva em média duas semanas entre o diagnóstico e o primeiro anúncio rodando.</p>
+          <p class="texto-suave">Em cada etapa você sabe o que está sendo feito e o que precisa aprovar.</p>
         </div>
 
         <!-- É uma sequência de verdade, então os números fazem sentido -->
@@ -189,30 +189,31 @@
       </div>
     </section>
 
-    <!-- ===================== ABAS DE PESQUISA ===================== -->
+    <!-- ===================== ABAS DE PESQUISA (desafio) ===================== -->
     <section id="pesquisa" class="secao">
       <div class="container">
-        <div class="text-center mb-4">
-          <p class="rotulo">03 · Pesquisar</p>
-          <h2>Encontre o que você procura</h2>
-          <p class="texto-suave">Digite uma palavra e veja o resultado em cada aba.</p>
+        <div class="cabecalho-secao">
+          <h2>Qual é o desafio da sua empresa hoje?</h2>
+          <p class="texto-suave">Escreva com as suas palavras ou toque numa das sugestões. A busca mostra o serviço, o segmento e as dúvidas ligadas a ele.</p>
         </div>
 
-        <!-- Campo de busca -->
-        <div class="row justify-content-center mb-4">
-          <div class="col-lg-7">
-            <label for="campo-busca" class="form-label fw-semibold">Buscar no site</label>
-            <div class="input-group input-group-lg">
-              <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
-              <input type="search" id="campo-busca" class="form-control"
-                     placeholder="Ex.: drone, imobiliária, preço" aria-describedby="resultado-busca">
-            </div>
-            <p id="resultado-busca" class="small texto-suave mt-2" aria-live="polite"></p>
+        <div class="busca-desafio">
+          <label for="campo-busca" class="form-label fw-bold">Seu desafio</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
+            <input type="search" id="campo-busca" class="form-control" autocomplete="off"
+                   placeholder="Ex.: agenda vazia, imóvel parado, quanto custa" aria-describedby="resultado-busca">
           </div>
+          <div class="sugestoes" role="group" aria-label="Sugestões de busca">
+            <button type="button" class="btn btn-sugestao" data-sugestao="agenda vazia">Agenda vazia</button>
+            <button type="button" class="btn btn-sugestao" data-sugestao="imóvel parado">Imóvel parado</button>
+            <button type="button" class="btn btn-sugestao" data-sugestao="perfil parado">Perfil sem posts</button>
+            <button type="button" class="btn btn-sugestao" data-sugestao="quanto custa">Quanto custa</button>
+          </div>
+          <p id="resultado-busca" class="small texto-suave mt-2 mb-0" aria-live="polite"></p>
         </div>
 
-        <!-- Abas (Bootstrap nav-tabs) -->
-        <ul class="nav nav-tabs abas-wave justify-content-center" role="tablist">
+        <ul class="nav nav-tabs abas" role="tablist">
           <li class="nav-item" role="presentation">
             <button class="nav-link active" id="aba-servicos" data-bs-toggle="tab" data-bs-target="#painel-servicos"
                     type="button" role="tab" aria-controls="painel-servicos" aria-selected="true">
@@ -222,7 +223,7 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="aba-nichos" data-bs-toggle="tab" data-bs-target="#painel-nichos"
                     type="button" role="tab" aria-controls="painel-nichos" aria-selected="false">
-              Nichos <span class="badge contador" data-contador="painel-nichos"></span>
+              Segmentos <span class="badge contador" data-contador="painel-nichos"></span>
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -234,72 +235,63 @@
         </ul>
 
         <div class="tab-content pt-4">
-          <!-- Aba 1: serviços -->
           <div class="tab-pane fade show active" id="painel-servicos" role="tabpanel" aria-labelledby="aba-servicos" tabindex="0">
             <div class="row g-3">
-              <div class="col-md-6 item-busca" data-busca="tráfego pago anúncios meta instagram facebook google ads">
-                <div class="item-lista"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> <strong>Tráfego pago</strong> — Meta Ads e Google Ads</div>
+              <div class="col-md-6 item-busca" data-busca="tráfego pago anúncios meta instagram facebook google ads poucos clientes ninguém me acha agenda vazia">
+                <div class="resposta"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><div><strong>Tráfego pago</strong><span>Para quem precisa de mais contatos chegando toda semana.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="vídeo reels gravação edição roteiro">
-                <div class="item-lista"><i class="bi bi-camera-reels" aria-hidden="true"></i> <strong>Vídeo</strong> — roteiro, gravação e edição</div>
+              <div class="col-md-6 item-busca" data-busca="vídeo reels gravação edição roteiro perfil parado conteúdo">
+                <div class="resposta"><i class="bi bi-camera-reels" aria-hidden="true"></i><div><strong>Vídeo para anúncio</strong><span>Para quem tem bom serviço, mas o anúncio não chama atenção.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="drone imagens aéreas filmagem">
-                <div class="item-lista"><i class="bi bi-airplane" aria-hidden="true"></i> <strong>Drone</strong> — imagens aéreas</div>
+              <div class="col-md-6 item-busca" data-busca="drone imagens aéreas filmagem imóvel parado terreno fachada">
+                <div class="resposta"><i class="bi bi-airplane" aria-hidden="true"></i><div><strong>Captação com drone</strong><span>Para mostrar o tamanho do imóvel, do terreno ou do pátio.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="social media instagram conteúdo artes legendas">
-                <div class="item-lista"><i class="bi bi-phone" aria-hidden="true"></i> <strong>Social media</strong> — conteúdo e artes</div>
+              <div class="col-md-6 item-busca" data-busca="social media instagram conteúdo artes legendas perfil parado">
+                <div class="resposta"><i class="bi bi-phone" aria-hidden="true"></i><div><strong>Social media</strong><span>Para o perfil parar de ficar semanas sem post.</span></div></div>
               </div>
               <div class="col-md-6 item-busca" data-busca="áudio locução estúdio podcast spot">
-                <div class="item-lista"><i class="bi bi-mic" aria-hidden="true"></i> <strong>Áudio</strong> — locução e estúdio</div>
+                <div class="resposta"><i class="bi bi-mic" aria-hidden="true"></i><div><strong>Áudio e locução</strong><span>Para vídeos com narração e spots de rádio.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="site landing page página">
-                <div class="item-lista"><i class="bi bi-window" aria-hidden="true"></i> <strong>Landing page</strong> — página de captação</div>
+              <div class="col-md-6 item-busca" data-busca="site landing page página ninguém me acha google">
+                <div class="resposta"><i class="bi bi-window" aria-hidden="true"></i><div><strong>Landing page</strong><span>Para quem clica no anúncio cair numa página feita para ele.</span></div></div>
               </div>
             </div>
           </div>
-
-          <!-- Aba 2: nichos atendidos -->
           <div class="tab-pane fade" id="painel-nichos" role="tabpanel" aria-labelledby="aba-nichos" tabindex="0">
             <div class="row g-3">
-              <div class="col-md-6 item-busca" data-busca="clínica odontológica dentista odonto saúde">
-                <div class="item-lista"><i class="bi bi-heart-pulse" aria-hidden="true"></i> <strong>Clínicas odontológicas</strong> — agenda cheia com anúncio local</div>
+              <div class="col-md-6 item-busca" data-busca="clínica odontológica dentista odonto saúde agenda vazia">
+                <div class="resposta"><i class="bi bi-heart-pulse" aria-hidden="true"></i><div><strong>Clínicas odontológicas</strong><span>Anúncio local para encher a agenda de avaliações.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="clínica estética beleza harmonização">
-                <div class="item-lista"><i class="bi bi-stars" aria-hidden="true"></i> <strong>Clínicas de estética</strong> — vídeos de procedimento e antes e depois</div>
+              <div class="col-md-6 item-busca" data-busca="clínica estética beleza harmonização antes e depois agenda vazia">
+                <div class="resposta"><i class="bi bi-stars" aria-hidden="true"></i><div><strong>Clínicas de estética</strong><span>Vídeo do procedimento e do resultado, com o cuidado que a área pede.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="imobiliária imóveis corretor drone">
-                <div class="item-lista"><i class="bi bi-house-door" aria-hidden="true"></i> <strong>Imobiliárias</strong> — tour em vídeo e imagens de drone</div>
+              <div class="col-md-6 item-busca" data-busca="imobiliária imóveis corretor drone imóvel parado">
+                <div class="resposta"><i class="bi bi-house-door" aria-hidden="true"></i><div><strong>Imobiliárias</strong><span>Tour em vídeo e imagens aéreas para cada lançamento.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="automotivo concessionária carros loja de veículos">
-                <div class="item-lista"><i class="bi bi-car-front" aria-hidden="true"></i> <strong>Automotivo</strong> — vitrine de carros em vídeo</div>
+              <div class="col-md-6 item-busca" data-busca="automotivo concessionária carros loja de veículos vender carro">
+                <div class="resposta"><i class="bi bi-car-front" aria-hidden="true"></i><div><strong>Automotivo</strong><span>Vitrine de carros em vídeo e anúncio para quem procura o modelo.</span></div></div>
               </div>
               <div class="col-md-6 item-busca" data-busca="escritório consultório advocacia contabilidade">
-                <div class="item-lista"><i class="bi bi-briefcase" aria-hidden="true"></i> <strong>Escritórios e consultórios</strong> — autoridade e captação</div>
+                <div class="resposta"><i class="bi bi-briefcase" aria-hidden="true"></i><div><strong>Escritórios e consultórios</strong><span>Conteúdo que mostra quem atende e passa confiança.</span></div></div>
               </div>
-              <div class="col-md-6 item-busca" data-busca="comércio local loja academia restaurante">
-                <div class="item-lista"><i class="bi bi-shop" aria-hidden="true"></i> <strong>Comércio local</strong> — ser visto no bairro</div>
+              <div class="col-md-6 item-busca" data-busca="comércio local loja academia restaurante poucos clientes">
+                <div class="resposta"><i class="bi bi-shop" aria-hidden="true"></i><div><strong>Comércio local</strong><span>Ser visto por quem mora e trabalha perto.</span></div></div>
               </div>
             </div>
           </div>
-
-          <!-- Aba 3: dúvidas frequentes -->
           <div class="tab-pane fade" id="painel-duvidas" role="tabpanel" aria-labelledby="aba-duvidas" tabindex="0">
             <div class="accordion" id="faq">
-              <div class="accordion-item item-busca" data-busca="preço quanto custa valor pacote investimento">
+              <div class="accordion-item item-busca" data-busca="preço quanto custa valor pacote investimento verba">
                 <h3 class="accordion-header">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
-                    Quanto custa?
-                  </button>
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Quanto custa?</button>
                 </h3>
                 <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
-                  <div class="accordion-body">Os pacotes começam em R$ 1.200 por mês. A verba dos anúncios é paga direto à plataforma (Meta ou Google) e não entra nesse valor.</div>
+                  <div class="accordion-body">Os pacotes começam em R$ 1.200 por mês. A verba dos anúncios é paga direto ao Meta ou ao Google e não entra nesse valor; no diagnóstico a gente sugere quanto investir.</div>
                 </div>
               </div>
               <div class="accordion-item item-busca" data-busca="contrato fidelidade prazo cancelar">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
-                    Tem fidelidade?
-                  </button>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Tem fidelidade?</button>
                 </h3>
                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
                   <div class="accordion-body">Indicamos pelo menos 3 meses, que é o tempo para os anúncios aprenderem e os vídeos ganharem ritmo. Depois disso o contrato é mensal.</div>
@@ -307,30 +299,34 @@
               </div>
               <div class="accordion-item item-busca" data-busca="resultado garantia vendas clientes">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
-                    Vocês garantem resultado?
-                  </button>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Vocês garantem resultado?</button>
                 </h3>
                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
-                  <div class="accordion-body">Não prometemos número de vendas, porque isso depende também do atendimento e do produto. O que garantimos é método, constância e relatório transparente todo mês.</div>
+                  <div class="accordion-body">Não prometemos número de vendas, porque ele depende também do atendimento e do produto. Garantimos método, constância e um relatório honesto todo mês.</div>
                 </div>
               </div>
               <div class="accordion-item item-busca" data-busca="região atendimento brasília sobradinho cidade drone">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
-                    Vocês atendem fora de Sobradinho?
-                  </button>
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Vocês atendem fora de Sobradinho?</button>
                 </h3>
                 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
-                  <div class="accordion-body">Sim. Gravações e drone atendemos em todo o DF. Gestão de tráfego e social media podem ser feitas de forma remota para qualquer cidade.</div>
+                  <div class="accordion-body">Sim. Gravação e drone em todo o DF. Gestão de anúncios e social media funcionam a distância para qualquer cidade.</div>
+                </div>
+              </div>
+              <div class="accordion-item item-busca" data-busca="gravar aparecer vídeo vergonha câmera">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Eu preciso aparecer nos vídeos?</button>
+                </h3>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Não é obrigatório. Dá para gravar o espaço, a equipe, o produto ou usar locução. A gente ajuda a escolher o que combina com você.</div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <p id="sem-resultado" class="text-center texto-suave mt-4 d-none">
-          Nada encontrado. Tente outra palavra ou <a href="#contato">fale com a gente</a>.
+        <p id="sem-resultado" class="sem-resultado d-none">
+          Ainda não temos uma resposta pronta para isso. <a href="#contato">Conte o seu caso</a> que a gente responde no diagnóstico.
         </p>
       </div>
     </section>
