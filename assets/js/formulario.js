@@ -62,12 +62,15 @@ WAVE.formulario = {
 
       const dados = new FormData(form);
       const link = WAVE.linkWhatsapp(this.montarMensagem(dados));
-      const janela = window.open(link, "_blank", "noopener");
 
-      // Se o navegador bloquear a nova aba, o link fica na tela
-      aviso.innerHTML = janela
-        ? `<strong>WhatsApp aberto em outra aba.</strong> Sua mensagem já está escrita: é só tocar em enviar.`
-        : `<strong>Mensagem pronta.</strong> <a href="${link}" target="_blank" rel="noopener">Abrir o WhatsApp para enviar</a>.`;
+      // Com "noopener", o window.open sempre devolve null, mesmo quando
+      // a aba abre. Por isso a mensagem não tenta adivinhar se deu certo:
+      // ela diz o que aconteceu e deixa o link na tela para o caso de o
+      // navegador ter bloqueado a nova aba.
+      window.open(link, "_blank", "noopener");
+      aviso.innerHTML = `<strong>Sua mensagem está pronta no WhatsApp.</strong> ` +
+        `É só tocar em enviar na aba que abriu. Se ela não abriu, ` +
+        `<a href="${link}" target="_blank" rel="noopener">abra o WhatsApp por aqui</a>.`;
       aviso.classList.remove("d-none");
       aviso.focus();
 
