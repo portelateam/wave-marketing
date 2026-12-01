@@ -25,7 +25,7 @@ O histórico de commits mostra as duas versões do site.
   - seção nova sobre os sócios;
   - carrossel com os formatos de entrega, deixando claro que não são trabalhos de clientes;
   - formulário que abre o WhatsApp com a mensagem pronta, em vez de dizer que os dados foram "recebidos";
-  - CSS dividido em três arquivos e JavaScript dividido em módulos.
+  - CSS dividido em três arquivos e JavaScript separado em um arquivo por funcionalidade.
 
 ## O que tem no site
 
@@ -46,7 +46,7 @@ O histórico de commits mostra as duas versões do site.
 
 - HTML5 semântico e ARIA onde o HTML sozinho não basta
 - CSS3 com variáveis para cor, espaçamento, raio e tipografia, e `clamp()` para os títulos se ajustarem à tela
-- JavaScript puro, organizado em módulos dentro do objeto `WAVE`
+- JavaScript puro, em arquivos separados por funcionalidade. Os arquivos são carregados com `<script>` comuns (sem `import`/`export`) e cada um adiciona suas funções ao objeto global `WAVE`, que guarda também as configurações compartilhadas
 - **Bootstrap 5.3.9** (grid, navbar, abas, accordion, carrossel, offcanvas, modal, validação)
 - **Bootstrap Icons 1.13.2**
 - Fontes **Sora** (títulos, fonte da marca) e **DM Sans** (textos), salvas no projeto
@@ -102,7 +102,16 @@ wave-marketing/
 | Azul céu sobre azul profundo | 6,29:1 | AA |
 | Borda dos campos `#77839A` sobre branco | 3,82:1 | AA (componentes pedem 3:1) |
 
-O **axe-core 4.14** rodou nas duas páginas, nos temas claro, escuro e alto contraste: **0 violações** das regras WCAG 2.1 A e AA.
+## Testes
+
+Todos feitos em 01/12/2026 no Google Chrome, automatizados com o Playwright.
+
+| Teste | Como | Resultado |
+|---|---|---|
+| Auditoria axe-core 4.14 (WCAG 2.0 A/AA e 2.1 AA) | 2 páginas × computador (1366 px) e celular (390 px) × temas claro, escuro e alto contraste = 12 combinações | 0 violações. O axe deixou para revisão manual o contraste da linha do tempo, por causa da imagem de fundo da onda; medido à mão: menor valor 6,11:1 |
+| Espaçamento de texto (WCAG 1.4.12) | Altura de linha 1,5, 0,12em entre letras, 0,16em entre palavras e 2em após parágrafos, nas 2 páginas e 2 larguras | Nenhum texto cortado ou sobreposto e nenhuma rolagem horizontal |
+| Navegação por teclado | Tab pela página inteira (47 elementos), Enter, Espaço, setas e Esc nos componentes | Aprovado depois da correção do contorno de foco nos links do menu (commit "Garante o contorno de foco nos links do menu") |
+| Celular | Prints em 390 px, menu recolhido e formulário | Aprovado |
 
 ## Como rodar
 
