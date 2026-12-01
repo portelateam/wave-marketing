@@ -58,12 +58,17 @@
   font-weight: 700;
 }
 
-/* ---------- Mais espaço entre linhas, letras e palavras (WCAG 1.4.12) ---------- */
+/* ---------- Mais espaço entre linhas, letras e palavras ----------
+   Usa os valores de referência do critério 1.4.12 da WCAG: altura de
+   linha 1,5 (aqui 1,9, que é maior), 0,12em entre letras, 0,16em entre
+   palavras e 2em depois de cada parágrafo. O site foi testado com esses
+   valores e nenhum texto foi cortado ou sobreposto. */
 [data-espaco="sim"] body {
   line-height: 1.9;
-  letter-spacing: .04em;
-  word-spacing: .12em;
+  letter-spacing: .12em;
+  word-spacing: .16em;
 }
+[data-espaco="sim"] p { margin-bottom: 2em; }
 
 /* ---------- Reduzir animações ---------- */
 [data-animacao="sim"] *,
