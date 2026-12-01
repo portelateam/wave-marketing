@@ -123,9 +123,12 @@ a {
 }
 .pular-conteudo:focus { top: 1rem; }
 
-/* Contorno coral em tudo que recebe foco pelo teclado (WCAG 2.4.7) */
+/* Contorno coral em tudo que recebe foco pelo teclado (WCAG 2.4.7).
+   O !important é necessário porque componentes do Bootstrap, como os
+   links do menu (.nav-link), tiram o outline no :focus-visible; o teste
+   de teclado mostrou o foco sumindo neles. */
 :focus-visible {
-  outline: 3px solid var(--wave-coral);
+  outline: 3px solid var(--wave-coral) !important;
   outline-offset: 3px;
   box-shadow: none !important;
 }
